@@ -11,7 +11,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import __version__
 from .config import Settings, get_settings
 from .db import make_engine, make_sessionmaker
-from .routers import health
+from .models import Base
+from .routers import auth, health
 
 log = logging.getLogger("speechforge")
 
@@ -26,6 +27,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         engine = make_engine(settings.database_url)
         app.state.db_engine = engine
         app.state.sessionmaker = make_sessionmaker(engine)
+        if settings.auto_create_tables:
+            async with engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
         log.info("SpeechForge %s started (env=%s)", __version__, settings.environment)
         try:
             yield
@@ -41,6 +45,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["*"],
     )
     app.include_router(health.router)
+    app.include_router(auth.router)
     return app
 
 

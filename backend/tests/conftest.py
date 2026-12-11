@@ -19,7 +19,7 @@ def settings(tmp_path) -> Settings:
         environment="test",
         database_url=f"sqlite+aiosqlite:///{(tmp_path / 'test.db').as_posix()}",
         auto_create_tables=True,
-        jwt_secret="test-secret",
+        jwt_secret="test-secret-that-is-at-least-32-bytes-long",
         transcriber="mock",
         transcriber_fallback="none",
         openai_api_key=None,
