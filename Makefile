@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: help install corpus train evaluate test test-ml test-backend lint frontend up down bench tf-validate
+.PHONY: help install corpus train evaluate test test-ml test-backend lint frontend up down fixtures bench tf-validate
 
 help:
 	@echo "install       install ml + backend (editable) and frontend deps"
@@ -9,7 +9,8 @@ help:
 	@echo "evaluate      evaluate the exported model on the held-out test split"
 	@echo "test          run all test suites"
 	@echo "up / down     start / stop the docker compose stack"
-	@echo "bench         replay WAV fixtures through /ws/live and report latency"
+	@echo "fixtures      synthesize WAV speech fixtures (Windows: scripts/make_fixtures.ps1)"
+	@echo "bench         replay WAV fixtures through /ws/live and report stop->feedback latency"
 
 install:
 	$(PY) -m pip install torch --index-url https://download.pytorch.org/whl/cpu
@@ -44,8 +45,11 @@ up:
 down:
 	docker compose down
 
+fixtures:
+	powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make_fixtures.ps1
+
 bench:
-	$(PY) scripts/bench_latency.py --url ws://localhost:8080/ws/live --fixtures scripts/fixtures
+	$(PY) scripts/bench_latency.py --base http://localhost:8080 --fixtures scripts/fixtures --runs 3
 
 tf-validate:
 	cd infra/terraform && terraform fmt -check -recursive && terraform init -backend=false && terraform validate
