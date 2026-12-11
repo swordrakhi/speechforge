@@ -128,7 +128,7 @@ def write_stats(path: Path, corpus: dict[str, list[dict]], topics: dict[str, dic
     lines += [f"| {role} | {c:,} | {100 * c / n_roles:.1f}% |" for role, c in roles.most_common()]
     lines += ["", "## Test topics (never seen in training)", ""] + [f"- {m}" for m in sorted(topics["test"])]
     lines += ["", f"Prosody features: {', '.join(PROSODY_FEATURES)}", ""]
-    path.write_text("\n".join(lines), encoding="utf-8")
+    path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def main(argv: list[str] | None = None) -> int:
