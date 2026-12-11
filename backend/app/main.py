@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 
@@ -12,7 +13,8 @@ from . import __version__
 from .config import Settings, get_settings
 from .db import make_engine, make_sessionmaker
 from .models import Base
-from .routers import auth, health
+from .routers import auth, health, sessions
+from .scoring.engine import ScoringEngine
 
 log = logging.getLogger("speechforge")
 
@@ -30,7 +32,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if settings.auto_create_tables:
             async with engine.begin() as conn:
                 await conn.run_sync(Base.metadata.create_all)
-        log.info("SpeechForge %s started (env=%s)", __version__, settings.environment)
+        app.state.scoring = await asyncio.to_thread(ScoringEngine.load, settings.model_dir, settings.scorer_threads)
+        log.info("SpeechForge %s started (env=%s, model=%s, transcriber=%s)", __version__, settings.environment,
+                 app.state.scoring.model_version, settings.transcriber)
         try:
             yield
         finally:
@@ -46,6 +50,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.include_router(health.router)
     app.include_router(auth.router)
+    app.include_router(sessions.router)
     return app
 
 

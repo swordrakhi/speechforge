@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -12,14 +13,35 @@ sys.path.insert(0, str(ROOT / "ml"))
 
 from app.config import Settings  # noqa: E402
 
+REAL_MODEL_DIR = ROOT / "ml" / "artifacts"
+
+
+@pytest.fixture(scope="session")
+def model_dir(tmp_path_factory) -> Path:
+    """A tiny model trained in a few seconds on the offline corpus, so the API tests
+    don't depend on the committed weights. Set SPEECHFORGE_TEST_MODEL_DIR to use real ones."""
+    if os.environ.get("SPEECHFORGE_TEST_MODEL_DIR"):
+        return Path(os.environ["SPEECHFORGE_TEST_MODEL_DIR"])
+    from speechforge_ml import train
+    from speechforge_ml.data import build_corpus
+
+    root = tmp_path_factory.mktemp("model")
+    build_corpus.main(["--out", str(root / "corpus"), "--stats", str(root / "stats.md"), "--procedural",
+                       "--train", "64", "--val", "8", "--test", "8"])
+    train.main(["--corpus", str(root / "corpus"), "--out", str(root / "artifacts"), "--epochs", "1",
+                "--batch-size", "16", "--d-model", "32", "--layers", "1", "--threads", "2"])
+    return root / "artifacts"
+
 
 @pytest.fixture
-def settings(tmp_path) -> Settings:
+def settings(tmp_path, model_dir) -> Settings:
     return Settings(
         environment="test",
         database_url=f"sqlite+aiosqlite:///{(tmp_path / 'test.db').as_posix()}",
         auto_create_tables=True,
         jwt_secret="test-secret-that-is-at-least-32-bytes-long",
+        model_dir=model_dir,
+        scorer_threads=1,
         transcriber="mock",
         transcriber_fallback="none",
         openai_api_key=None,
@@ -34,3 +56,10 @@ def client(settings):
 
     with TestClient(create_app(settings)) as c:
         yield c
+
+
+@pytest.fixture
+def auth_headers(client):
+    r = client.post("/api/auth/register",
+                    json={"email": "speaker@example.com", "password": "pass-word-123", "display_name": "Speaker"})
+    return {"Authorization": f"Bearer {r.json()['access_token']}"}
