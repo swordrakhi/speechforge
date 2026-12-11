@@ -59,7 +59,7 @@ Browser mic ─AudioWorklet─► 1 s PCM16 frames ─WS /ws/live─► FastAPI
 
 How it meets the two-second budget:
 - **Transcription runs while you speak.** Each second of audio goes to the provider as it's recorded, so at Stop only the commit round trip is left.
-- **Scoring is fast.** A 4M-parameter PyTorch model scores on CPU in about 15–50 ms.
+- **Scoring is fast.** A 4.3M-parameter PyTorch model scores on CPU in about 10–30 ms.
 - **Saving happens after the reply.** The database write runs once your feedback has already been sent.
 
 If the live provider fails, the buffered audio is retried once through OpenAI file transcription.
@@ -70,11 +70,11 @@ The full design is in [docs/architecture.md](docs/architecture.md): the pipeline
 
 `scripts/bench_latency.py` replays WAV speeches through `/ws/live` like the browser does, and times **stop → feedback** at the client:
 
-Measured on a laptop CPU (Intel Core Ultra 7) with the mock transcriber, over four synthesized speeches of 16–45 s:
+Measured on a laptop CPU (Intel Core Ultra 7) with the mock transcriber: 12 sessions, four synthesized speeches of 16–45 s, three rounds each.
 
 | | p50 | p95 | max |
 | --- | --- | --- | --- |
-| stop → feedback (client) | 26 ms | 47 ms | 50 ms |
+| stop → feedback (client) | 11.8 ms | 15.8 ms | 17.6 ms |
 
 With the mock transcriber, these numbers cover the network, VAD, model and serialisation. With Wispr or OpenAI, add the provider's commit round trip. Measure it with your keys:
 
@@ -92,8 +92,8 @@ python scripts/bench_latency.py --base http://localhost:8080 --speed 1
 - regression heads that combine the text with 12 prosody features to grade pacing and structure.
 
 It was trained on **10,000 speeches**, with 1,000 for validation and 1,500 for testing:
-- the arguments are real human-written ones from **IBM ArgQ-30k**;
-- the speech structure, filler words and timing are generated around them, and the labels come from transparent rubrics;
+- the argument text is real and human-written, from **IBM ArgQ-30k**;
+- the speech structure, framing, filler words and timing are generated around it, and the labels come from transparent rubrics;
 - test topics are never seen in training.
 
 ```bash
@@ -106,13 +106,13 @@ Results on the 1,500 held-out test speeches, about topics the model never saw:
 
 | | SpeechForgeNet | Baseline |
 | --- | --- | --- |
-| Filler words, word-level F1 | **0.913** | 0.817 (filler word list) |
-| Sentence roles, macro-F1 | **0.927** | – |
-| Pacing score, mean abs. error (0–100) | **2.0** | 14.9 (predict the mean) |
-| Structure score, mean abs. error (0–100) | **7.4** | 17.7 (predict the mean) |
-| CPU inference, p50 | 18 ms | |
+| Filler words, word-level F1 | **0.910** | 0.818 (filler word list) |
+| Sentence roles, macro-F1 | **0.915** | – |
+| Pacing score, mean abs. error (0–100) | **2.0** | 14.5 (predict the mean) |
+| Structure score, mean abs. error (0–100) | **7.0** | 17.2 (predict the mean) |
+| CPU inference, p50 | 13 ms | |
 
-**The test split overstates real-world role accuracy.** On hand-written speeches in `ml/eval/`, which don't use the corpus templates, the model gets only **30–38%** of sentence roles right. It learned that natural-sounding text means "claim", because only claims were natural text in its training data. Filler detection holds up on those speeches.
+**Sentence roles on natural speech.** The test split comes from the same generator as the training data, so it overstates accuracy. `ml/eval/` holds hand-written speeches that don't use the corpus templates. On the **holdout** set, which was never used for tuning, the model gets **58%** of sentence roles right (macro-F1 0.55). The first model got 30%, because only claims were natural text in its training data and it learned to call any natural sentence a claim. Theses, rebuttals and signposted conclusions are now usually right. Evidence and reasoning are still often mistaken for claims. Filler detection holds up on these speeches.
 
 Details, baselines and limitations: [ml/artifacts/MODEL_CARD.md](ml/artifacts/MODEL_CARD.md) · corpus stats: [ml/data/CORPUS_STATS.md](ml/data/CORPUS_STATS.md).
 
@@ -158,6 +158,7 @@ The script creates ECR and the secrets, builds and pushes the API image, applies
 ## Limitations
 
 - **Semi-synthetic training data.** The arguments are real, but the speech structure, fillers and timing are generated. The pacing and structure heads therefore learn a rubric, not human judges' opinions, so treat the scores as consistent coaching signals, not ground truth.
+- **Sentence roles are right about 58% of the time on natural speech.** The structure feedback that depends on them, such as "unsupported claim", is a hint, not a verdict. The most effective next step would be a corpus of real speeches annotated by people.
 - **Wispr Flow integration is unverified.** It follows Wispr's published API, whose docs disagree with themselves on one message format, and it has not been run against a live key. Wispr's dictation cleanup may also remove "um"/"uh" before scoring sees them. For filler-accurate transcripts, use `TRANSCRIBER=openai`, which is prompted to transcribe verbatim.
 - **What "under 2 s" covers.** It means stop → feedback. The provider's share of that depends on the provider and the network.
 - **Infrastructure checks are partial.** Terraform is checked with `fmt` and `validate` in CI, but this repo hasn't been applied to an AWS account yet.
