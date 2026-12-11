@@ -1,0 +1,82 @@
+{
+  "description": "Second hand-written set, written before the generator was revised and never used to diagnose or tune it. The first set (handwritten.json) was used to find the template shortcuts, so this one gives the less biased number.",
+  "roles": ["thesis", "claim", "evidence", "reasoning", "rebuttal", "transition", "conclusion", "other"],
+  "speeches": [
+    {"id": "library_hours", "style": "student council speech", "sentences": [
+      ["other", "Hello, fellow students."],
+      ["thesis", "I am asking the council to keep the library open until nine on weeknights."],
+      ["claim", "Many of us have nowhere quiet to study at home."],
+      ["evidence", "Last term the library logged over three hundred visits after five o'clock in a single week."],
+      ["reasoning", "Clearly the demand is there, and closing early sends those students back to crowded kitchens and noisy bedrooms."],
+      ["rebuttal", "The council says staffing late shifts costs too much."],
+      ["rebuttal", "Student volunteers have already offered to help, which would cut that cost to almost nothing."],
+      ["conclusion", "Keeping the doors open a few more hours is a small price for a big difference."]
+    ]},
+    {"id": "electric_cars", "style": "debate opening, government", "sentences": [
+      ["thesis", "This house believes that new petrol cars should be banned by twenty thirty."],
+      ["claim", "Transport is one of the biggest sources of carbon pollution."],
+      ["evidence", "In the United States, cars and trucks produce roughly a quarter of all greenhouse gas emissions."],
+      ["claim", "Electric cars are ready for the mass market."],
+      ["evidence", "Norway already sells more electric cars than petrol ones, and its drivers manage cold winters just fine."],
+      ["reasoning", "If a country with long distances and harsh weather can make the switch, so can we."],
+      ["conclusion", "We have the technology and the urgency, so we should set the deadline now."]
+    ]},
+    {"id": "school_start_time", "style": "conversational", "sentences": [
+      ["thesis", "Okay, so I really think high school should start later in the morning."],
+      ["claim", "Teenagers just aren't built to wake up at six."],
+      ["reasoning", "Their body clocks shift during puberty, so they naturally fall asleep later and need to sleep in."],
+      ["evidence", "When some districts in Minnesota moved the start time to eight thirty, attendance went up and car crashes involving teen drivers went down."],
+      ["rebuttal", "Parents complain that a later start messes up their work schedules."],
+      ["rebuttal", "Honestly, a bit of inconvenience is worth it if kids are safer and learning more."],
+      ["conclusion", "That's why I'd push the first bell back to at least eight thirty."]
+    ]},
+    {"id": "animal_testing", "style": "opposition rebuttal", "sentences": [
+      ["other", "Thank you, judges."],
+      ["rebuttal", "The previous speaker told you that animal testing is necessary for medical progress."],
+      ["rebuttal", "That argument ignores how poorly animal results predict human outcomes."],
+      ["evidence", "Around nine out of ten drugs that pass animal tests go on to fail in human trials."],
+      ["claim", "Better alternatives now exist."],
+      ["evidence", "Researchers can test chemicals on lab-grown human tissue and computer models that often prove more accurate."],
+      ["conclusion", "So the case for animal testing is weaker than ever, and we should phase it out."]
+    ]},
+    {"id": "public_libraries_funding", "style": "town hall", "sentences": [
+      ["other", "Good evening, and thanks for coming out tonight."],
+      ["thesis", "I'm here to argue against the proposed cuts to our public libraries."],
+      ["claim", "Libraries are one of the few places where anyone can get free internet access."],
+      ["reasoning", "For job seekers without a computer at home, that access can be the difference between applying for work and giving up."],
+      ["transition", "But there is a bigger picture here too."],
+      ["claim", "Libraries bring the community together."],
+      ["evidence", "Our branch hosted more than forty free events last month, from toddler story time to tax help for seniors."],
+      ["conclusion", "Cutting library funding would save a little money and cost us a great deal."],
+      ["other", "Thank you."]
+    ]},
+    {"id": "standardized_tests", "style": "rushed with fillers", "sentences": [
+      ["thesis", "Um, I believe colleges should stop requiring standardized tests."],
+      ["claim", "So, first of all, the tests mostly measure how rich your family is."],
+      ["evidence", "Like, students from the wealthiest families score, uh, way higher on average, partly because they can afford tutors."],
+      ["claim", "And, um, grades are actually better at predicting success."],
+      ["evidence", "A big study of over fifty thousand students found that high school grades predicted college graduation better than test scores did."],
+      ["conclusion", "So yeah, basically, tests should be optional, not required."]
+    ]},
+    {"id": "bike_lanes", "style": "no signposts", "sentences": [
+      ["thesis", "Our city needs protected bike lanes on every major road."],
+      ["claim", "Cyclists are dying in traffic that could be avoided."],
+      ["evidence", "Twelve cyclists were killed on our streets last year, and most were hit on roads without any separation."],
+      ["reasoning", "A simple curb between cars and bikes removes the most dangerous kind of collision."],
+      ["rebuttal", "Drivers fear that bike lanes will make congestion worse."],
+      ["rebuttal", "Every person on a bike is one less car in the queue."],
+      ["conclusion", "Protected lanes save lives and ease traffic, and we should build them."]
+    ]},
+    {"id": "volunteering_requirement", "style": "classroom persuasive", "sentences": [
+      ["other", "Have you ever helped someone and felt good about it for the rest of the day?"],
+      ["thesis", "In this speech I will argue that every high school student should complete forty hours of community service."],
+      ["claim", "Volunteering teaches skills that classrooms cannot."],
+      ["reasoning", "Working with real people on real problems builds patience, empathy and confidence."],
+      ["claim", "It also helps students figure out what they want to do with their lives."],
+      ["evidence", "My friend volunteered at an animal shelter in tenth grade, and now she is studying to become a vet."],
+      ["rebuttal", "Some people think forcing students to volunteer defeats the purpose."],
+      ["rebuttal", "Yet many students only discover that they enjoy helping once they try it."],
+      ["conclusion", "To finish, forty hours is a small commitment that can shape a whole life."]
+    ]}
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "split": "test",
+  "n_speeches": 1500,
+  "n_word_tokens": 233816,
+  "model_meta": {
+    "trained_at": "2026-12-11T19:35:59+00:00",
+    "epoch": 5,
+    "corpus_source": "ibm-argq-30k",
+    "n_train": 10000,
+    "prosody_features": [
+      "duration_min",
+      "wpm",
+      "articulation_wpm",
+      "speech_ratio",
+      "pauses_per_min",
+      "mean_pause_s",
+      "p90_pause_s",
+      "long_pauses_per_min",
+      "segment_cv",
+      "words_per_sentence",
+      "pauses_per_sentence",
+      "mean_segment_s"
+    ],
+    "roles": [
+      "thesis",
+      "claim",
+      "evidence",
+      "reasoning",
+      "rebuttal",
+      "transition",
+      "conclusion",
+      "other"
+    ]
+  },
+  "filler": {
+    "token_level": {
+      "model": {
+        "precision": 0.8626,
+        "recall": 0.9705,
+        "f1": 0.9134
+      },
+      "heuristic_baseline": {
+        "precision": 0.9959,
+        "recall": 0.6159,
+        "f1": 0.7611
+      },
+      "lexicon_baseline": {
+        "precision": 0.8294,
+        "recall": 0.8043,
+        "f1": 0.8167
+      }
+    },
+    "ambiguous_words_accuracy": {
+      "n": 5385,
+      "model": 0.8162,
+      "heuristic_baseline": 0.6423
+    },
+    "events_per_speech_mae": {
+      "model": 1.033,
+      "heuristic_baseline": 1.905,
+      "lexicon_baseline": 1.248
+    }
+  },
+  "roles": {
+    "accuracy": 0.9257,
+    "macro_f1": 0.9269,
+    "per_class_f1": {
+      "thesis": 0.9545,
+      "claim": 0.9063,
+      "evidence": 0.9957,
+      "reasoning": 0.8557,
+      "rebuttal": 0.896,
+      "transition": 0.8891,
+      "conclusion": 0.9847,
+      "other": 0.9336
+    },
+    "confusion": {
+      "labels": [
+        "thesis",
+        "claim",
+        "evidence",
+        "reasoning",
+        "rebuttal",
+        "transition",
+        "conclusion",
+        "other"
+      ],
+      "matrix": [
+        [
+          975,
+          52,
+          0,
+          12,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          4,
+          4285,
+          1,
+          199,
+          43,
+          2,
+          2,
+          6
+        ],
+        [
+          0,
+          3,
+          3091,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          335,
+          19,
+          2256,
+          63,
+          39,
+          4,
+          9
+        ],
+        [
+          0,
+          60,
+          2,
+          22,
+          840,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          17,
+          1,
+          20,
+          0,
+          549,
+          0,
+          48
+        ],
+        [
+          16,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1064,
+          1
+        ],
+        [
+          0,
+          161,
+          0,
+          38,
+          3,
+          10,
+          1,
+          1955
+        ]
+      ]
+    }
+  },
+  "scores": {
+    "pacing": {
+      "model": {
+        "mae": 2.002,
+        "rmse": 2.594,
+        "pearson": 0.9897,
+        "spearman": 0.975
+      },
+      "mean_baseline_mae": 14.863
+    },
+    "structure": {
+      "model": {
+        "mae": 7.36,
+        "rmse": 9.766,
+        "pearson": 0.8933,
+        "spearman": 0.9005
+      },
+      "mean_baseline_mae": 17.729
+    }
+  },
+  "latency_cpu": {
+    "samples": 200,
+    "threads": 2,
+    "p50_ms": 18.19,
+    "p95_ms": 30.14,
+    "max_ms": 46.76
+  },
+  "handwritten": {
+    "holdout": {
+      "n_speeches": 8,
+      "n_sentences": 60,
+      "accuracy": 0.3,
+      "macro_f1": 0.2304,
+      "per_class": {
+        "thesis": {
+          "n": 7,
+          "precision": 1.0,
+          "recall": 0.143,
+          "f1": 0.25
+        },
+        "claim": {
+          "n": 12,
+          "precision": 0.237,
+          "recall": 0.75,
+          "f1": 0.36
+        },
+        "evidence": {
+          "n": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "reasoning": {
+          "n": 6,
+          "precision": 0.111,
+          "recall": 0.167,
+          "f1": 0.133
+        },
+        "rebuttal": {
+          "n": 10,
+          "precision": 0.4,
+          "recall": 0.2,
+          "f1": 0.267
+        },
+        "transition": {
+          "n": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "conclusion": {
+          "n": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "other": {
+          "n": 5,
+          "precision": 0.714,
+          "recall": 1.0,
+          "f1": 0.833
+        }
+      },
+      "most_common_confusions": [
+        "evidence -> claim: 10",
+        "rebuttal -> claim: 7",
+        "reasoning -> claim: 5",
+        "conclusion -> claim: 4",
+        "thesis -> claim: 3",
+        "conclusion -> reasoning: 3"
+      ],
+      "misaligned": []
+    },
+    "dev": {
+      "n_speeches": 16,
+      "n_sentences": 126,
+      "accuracy": 0.381,
+      "macro_f1": 0.4298,
+      "per_class": {
+        "thesis": {
+          "n": 14,
+          "precision": 1.0,
+          "recall": 0.214,
+          "f1": 0.353
+        },
+        "claim": {
+          "n": 27,
+          "precision": 0.266,
+          "recall": 0.63,
+          "f1": 0.374
+        },
+        "evidence": {
+          "n": 23,
+          "precision": 1.0,
+          "recall": 0.043,
+          "f1": 0.083
+        },
+        "reasoning": {
+          "n": 14,
+          "precision": 0.261,
+          "recall": 0.429,
+          "f1": 0.324
+        },
+        "rebuttal": {
+          "n": 19,
+          "precision": 0.625,
+          "recall": 0.526,
+          "f1": 0.571
+        },
+        "transition": {
+          "n": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "conclusion": {
+          "n": 16,
+          "precision": 0.667,
+          "recall": 0.125,
+          "f1": 0.211
+        },
+        "other": {
+          "n": 10,
+          "precision": 0.462,
+          "recall": 0.6,
+          "f1": 0.522
+        }
+      },
+      "most_common_confusions": [
+        "evidence -> claim: 19",
+        "claim -> reasoning: 9",
+        "conclusion -> claim: 8",
+        "reasoning -> claim: 7",
+        "thesis -> claim: 5",
+        "rebuttal -> claim: 5"
+      ],
+      "misaligned": []
+    }
+  }
+}

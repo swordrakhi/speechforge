@@ -1,0 +1,164 @@
+{
+  "description": "Hand-written speeches with sentence-role labels, written independently of the corpus templates. Used to check how the model handles natural phrasing that is not in its training data: numbers in words, conclusions without the motion's wording, rebuttals in many forms, missing signposts and spoken fillers.",
+  "roles": ["thesis", "claim", "evidence", "reasoning", "rebuttal", "transition", "conclusion", "other"],
+  "speeches": [
+    {"id": "school_uniforms", "style": "classroom persuasive", "sentences": [
+      ["other", "Good morning, everyone."],
+      ["thesis", "I'm going to argue that our school should get rid of its uniform policy."],
+      ["claim", "The first problem is that uniforms are expensive for families."],
+      ["evidence", "A full set from the official supplier costs over two hundred dollars, and most students need two."],
+      ["reasoning", "That money could go toward books, food or a laptop instead."],
+      ["claim", "Uniforms also don't do what supporters say they do."],
+      ["evidence", "Researchers at Ohio State looked at thousands of students and found no improvement in attendance or behaviour after uniforms were introduced."],
+      ["rebuttal", "Some teachers say uniforms make everyone equal."],
+      ["rebuttal", "But students can still tell who has money from their phones, shoes and bags."],
+      ["conclusion", "So let's drop a rule that costs a lot and achieves very little."],
+      ["other", "Thanks for listening."]
+    ]},
+    {"id": "four_day_week", "style": "debate opening", "sentences": [
+      ["thesis", "The motion is that we should adopt a four-day work week, and we are proud to propose it."],
+      ["claim", "Our first argument is about productivity."],
+      ["evidence", "When Iceland trialled shorter weeks with about two thousand five hundred workers, output stayed the same or improved in most workplaces."],
+      ["reasoning", "Tired people make more mistakes, so giving them rest actually protects the quality of their work."],
+      ["transition", "Let me turn to our second argument."],
+      ["claim", "A shorter week is better for health."],
+      ["evidence", "In the British pilot, seventy one percent of employees reported lower levels of burnout."],
+      ["conclusion", "For these reasons, we urge you to support the motion."]
+    ]},
+    {"id": "phone_ban_rebuttal", "style": "debate rebuttal", "sentences": [
+      ["other", "Thank you, chair."],
+      ["rebuttal", "My opponent claimed that phones destroy concentration in class."],
+      ["rebuttal", "That's a fair concern, but the answer is better rules, not a total ban."],
+      ["rebuttal", "They also said that bans have worked elsewhere."],
+      ["evidence", "In fact, a study of schools in England found that bans made no difference to grades or wellbeing."],
+      ["claim", "Phones are also an important safety tool for students who travel alone."],
+      ["reasoning", "If a bus is cancelled or there's an emergency, a student needs to reach their parents straight away."],
+      ["conclusion", "To sum up, a ban punishes everyone for a problem that teachers can manage."]
+    ]},
+    {"id": "free_college_casual", "style": "casual with fillers", "sentences": [
+      ["thesis", "So, um, I think we should make college free."],
+      ["claim", "Like, the main thing is that student debt is just crushing people."],
+      ["evidence", "My older sister is twenty eight and she's still paying off, like, forty thousand dollars."],
+      ["reasoning", "And that means she can't really, uh, buy a house or start a family."],
+      ["claim", "Also, you know, free college would help the economy."],
+      ["reasoning", "More people with degrees means more skilled workers, which means higher wages and more taxes coming in."],
+      ["conclusion", "So, yeah, that's why I think college should be free."]
+    ]},
+    {"id": "sleep_talk", "style": "TED-style talk", "sentences": [
+      ["other", "Raise your hand if you slept less than seven hours last night."],
+      ["other", "Keep it up if you think it doesn't matter."],
+      ["thesis", "Tonight I want to convince you that sleep is the most underrated tool for success."],
+      ["evidence", "In one experiment, people who were kept awake for nineteen hours performed as badly on tests as people who were legally drunk."],
+      ["reasoning", "Your brain uses sleep to store what you learned during the day, so cutting it short wastes the effort you already put in."],
+      ["claim", "Sleep also protects your health in the long run."],
+      ["evidence", "Large studies have linked short sleep to higher rates of heart disease and diabetes."],
+      ["conclusion", "All in all, if you want to work smarter, the first step is to go to bed."]
+    ]},
+    {"id": "plastic_bags", "style": "no signposts", "sentences": [
+      ["thesis", "Single-use plastic bags should be banned nationwide."],
+      ["claim", "They pollute our rivers and oceans for hundreds of years."],
+      ["evidence", "Ireland introduced a small charge on plastic bags and use dropped by more than ninety percent within a year."],
+      ["reasoning", "This proves that people change their habits quickly when there is a nudge."],
+      ["rebuttal", "Shop owners worry about the cost of alternatives."],
+      ["rebuttal", "Paper and cloth bags are cheap, and customers soon start bringing their own."],
+      ["conclusion", "A ban is simple, cheap and effective, and it is long overdue."]
+    ]},
+    {"id": "minimum_wage", "style": "evidence heavy", "sentences": [
+      ["thesis", "My position is that the minimum wage should rise to fifteen dollars an hour."],
+      ["claim", "A higher minimum wage lifts families out of poverty."],
+      ["evidence", "The Congressional Budget Office estimated that a fifteen dollar wage would raise the pay of seventeen million workers."],
+      ["evidence", "When Seattle raised its wage, a University of Washington team found that experienced workers earned more without losing their jobs."],
+      ["claim", "It also reduces the burden on taxpayers."],
+      ["reasoning", "When wages are too low, the government has to make up the difference through food stamps and housing support."],
+      ["conclusion", "In short, fair pay is good for workers and for the public purse."]
+    ]},
+    {"id": "space_spending", "style": "debate, opposition side", "sentences": [
+      ["other", "Good evening, judges."],
+      ["thesis", "We stand in opposition to the motion that governments should increase spending on space exploration."],
+      ["claim", "Every dollar spent on rockets is a dollar not spent on problems here at home."],
+      ["reasoning", "When people are struggling to afford healthcare and housing, a trip to Mars is a luxury we cannot justify."],
+      ["rebuttal", "The other side will tell you that space research brings useful inventions."],
+      ["rebuttal", "That may be true, but we could fund that research directly for a fraction of the price."],
+      ["claim", "Private companies are already willing to pay for space travel."],
+      ["evidence", "For example, SpaceX now launches most of the world's commercial satellites."],
+      ["conclusion", "Therefore, public money should stay on Earth, and we beg to oppose."]
+    ]},
+    {"id": "voting_age_short", "style": "short pitch", "sentences": [
+      ["thesis", "I believe sixteen year olds should be allowed to vote."],
+      ["claim", "They are affected by laws just as much as adults are."],
+      ["evidence", "In Scotland, sixteen year olds voted in the independence referendum, and three quarters of them turned out."],
+      ["conclusion", "If we trust them to work and pay taxes, we should trust them at the ballot box."]
+    ]},
+    {"id": "homework_limit", "style": "classroom with transitions", "sentences": [
+      ["other", "Hi everyone, my name is Priya and today's topic is homework."],
+      ["thesis", "I think schools should limit homework to one hour a night."],
+      ["claim", "Too much homework causes stress."],
+      ["evidence", "A survey of high school students in California found that more than half named homework as their biggest source of stress."],
+      ["transition", "Now, that's not the only issue."],
+      ["claim", "Homework also takes away time for sports, hobbies and family."],
+      ["reasoning", "Those activities teach teamwork and responsibility, which matter just as much as grades."],
+      ["transition", "Let me address the other side."],
+      ["rebuttal", "People say homework builds discipline."],
+      ["rebuttal", "However, one focused hour can build discipline just as well as three exhausted ones."],
+      ["conclusion", "To wrap things up, less homework would mean healthier and happier students."],
+      ["other", "Thank you."]
+    ]},
+    {"id": "social_media_closing", "style": "debate closing", "sentences": [
+      ["other", "Madam speaker, this has been a close debate."],
+      ["rebuttal", "The opposition kept saying that parents, not governments, should decide."],
+      ["rebuttal", "But parents have been asking for help, because they cannot fight billion-dollar apps on their own."],
+      ["claim", "Social media is harming young teenagers."],
+      ["evidence", "Rates of anxiety among teenage girls nearly doubled in the decade after smartphones became common."],
+      ["conclusion", "When you weigh it all up, an age limit of sixteen is a reasonable and necessary step."]
+    ]},
+    {"id": "remote_work", "style": "informal", "sentences": [
+      ["thesis", "Honestly, I think working from home is better for most people."],
+      ["claim", "You save so much time not commuting."],
+      ["evidence", "I used to spend about ninety minutes a day on the train, which is seven and a half hours a week."],
+      ["reasoning", "That's basically a whole work day I got back just by staying home."],
+      ["claim", "And people are actually more productive at home."],
+      ["evidence", "A Stanford experiment with a Chinese travel company found that home workers got thirteen percent more done."],
+      ["rebuttal", "I know some managers worry that people slack off."],
+      ["rebuttal", "The data just doesn't back that up."],
+      ["conclusion", "Overall, letting people work from home is a win for both workers and companies."]
+    ]},
+    {"id": "nuclear_power", "style": "unsignposted conclusion", "sentences": [
+      ["thesis", "Let me make the case for nuclear power."],
+      ["claim", "Nuclear energy produces almost no carbon emissions."],
+      ["evidence", "France gets around seventy percent of its electricity from nuclear plants and has some of the cleanest power in Europe."],
+      ["claim", "It is also far safer than people think."],
+      ["evidence", "Per unit of energy, coal causes hundreds of times more deaths than nuclear power, mostly through air pollution."],
+      ["rebuttal", "Critics point to Chernobyl and Fukushima."],
+      ["rebuttal", "Those disasters were terrible, yet modern reactor designs make such accidents extremely unlikely."],
+      ["conclusion", "If we are serious about climate change, we cannot afford to ignore nuclear power."]
+    ]},
+    {"id": "soda_tax_rushed", "style": "rushed student with fillers", "sentences": [
+      ["thesis", "Um, okay, so my speech is about why there should be a tax on sugary drinks."],
+      ["claim", "Basically, sugary drinks are a huge cause of obesity."],
+      ["evidence", "Like, one can of soda has about ten teaspoons of sugar, which is more than you should have in a whole day."],
+      ["claim", "And a tax actually works."],
+      ["evidence", "Mexico put a tax on soda and, um, sales went down by around twelve percent in two years."],
+      ["conclusion", "So, in conclusion, we should tax sugary drinks."]
+    ]},
+    {"id": "zoos", "style": "one-line rebuttals", "sentences": [
+      ["thesis", "Today I'll defend the role of modern zoos."],
+      ["claim", "Zoos protect endangered species from extinction."],
+      ["evidence", "The Arabian oryx was extinct in the wild, and it only survives today because zoos bred it and released it back."],
+      ["claim", "Zoos also teach millions of children to care about animals."],
+      ["rebuttal", "Some argue that keeping animals in cages is cruel, but good zoos now give animals large, natural habitats."],
+      ["rebuttal", "Others say we should protect animals only in the wild, yet many wild habitats are disappearing faster than we can save them."],
+      ["conclusion", "In the end, the best zoos are part of the solution, not the problem."]
+    ]},
+    {"id": "basic_income", "style": "reasoning heavy", "sentences": [
+      ["other", "Imagine waking up knowing you could cover your rent no matter what."],
+      ["thesis", "That is the promise of a universal basic income, and I believe we should adopt one."],
+      ["claim", "A basic income gives people the freedom to take risks."],
+      ["reasoning", "Someone who isn't terrified of losing their next paycheck can retrain, start a business or care for a sick parent."],
+      ["reasoning", "In other words, security is what makes ambition possible."],
+      ["evidence", "During a two year trial in Finland, people receiving the payment reported less stress and slightly higher employment."],
+      ["claim", "It is also simpler than the system we have now."],
+      ["reasoning", "Instead of dozens of programs with complicated rules, everyone gets the same payment."],
+      ["conclusion", "So let's give everyone a floor to stand on."]
+    ]}
+  ]
+}

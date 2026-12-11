@@ -18,7 +18,7 @@ from pathlib import Path
 
 from ..text import normalize_text, word_count
 
-HF_BASE = "https://huggingface.co/datasets/ibm/argument_quality_ranking_30k/resolve/main"
+HF_BASE = "https://huggingface.co/datasets/ibm-research/argument_quality_ranking_30k/resolve/main"
 SPLIT_FILES = {"train": "train.csv", "val": "dev.csv", "test": "test.csv"}
 
 _JUNK_PREFIX = re.compile(r"^[^A-Za-z0-9\"']+")
