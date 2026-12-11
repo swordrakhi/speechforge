@@ -71,6 +71,16 @@ def argument_units(arg: Argument, role: str, prefix: str | None = None) -> list[
     return units
 
 
+_MODAL = ("should", "must", "ought", "need to", "needs to", "have to", "has to")
+
+
+def is_descriptive(text: str) -> bool:
+    """True for arguments that state something about the world rather than what
+    ought to happen, so they read sensibly after 'a study found that ...'."""
+    low = f" {text.lower()} "
+    return not any(f" {m} " in low for m in _MODAL)
+
+
 def _strip_end(text: str) -> str:
     """First sentence of an argument, lower-cased and without final punctuation,
     ready to be embedded in a template ("Some say that {opp}, but ...")."""
@@ -90,6 +100,26 @@ class SpeechComposer:
     # ------------------------------------------------------------------ helpers
     def _tpl(self, bank: T.Bank, ctx: dict[str, str]) -> str:
         return T.fill(bank.pick(self.rng, self.split), self.rng, ctx, self.split)
+
+    def _nat(self, bank: T.Bank, ctx: dict[str, str], pool: list[Argument]) -> str:
+        """Fill a *_NATURAL template, drawing fresh real-argument text for {own}."""
+        rng = self.rng
+        arg = rng.choice(pool)
+        desc = [a for a in pool if is_descriptive(a.text)]
+        return self._tpl(bank, {**ctx, "own": _strip_end(arg.text),
+                                "own_desc": _strip_end(rng.choice(desc or pool).text)})
+
+    def _conclusion(self, ctx: dict[str, str], pool: list[Argument]) -> str:
+        rng = self.rng
+        r = rng.random()
+        if r < 0.3:
+            return self._tpl(T.CONCLUSION, ctx)
+        if r < 0.45:
+            return self._nat(T.CONCLUSION_CASUAL, ctx, pool)
+        signpost = T.CONCLUSION_SIGNPOST.pick(rng, self.split)
+        body = self._nat(T.CONCLUSION_BODY, ctx, pool)
+        text = signpost + (lower_first(body) if signpost else body)
+        return text[0].upper() + text[1:] + "."
 
     def _off_topic_argument(self, topic: Topic) -> Argument:
         other = self.rng.choice([t for t in self.topics if t is not topic] or self.topics)
@@ -112,14 +142,18 @@ class SpeechComposer:
         own, opp = topic.side(stance), topic.side(-stance)
         n_claims = min(len(own), rng.choice((1, 2, 2, 3, 3, 3, 4, 4, 5)))
         claims = rng.sample(own, n_claims)
+        # real text to embed in evidence, reasoning, rebuttals and conclusions
+        pool = [a for a in own if a not in claims] or own
 
         units: list[Unit] = []
         if rng.random() < 0.5:
             units.append(Unit(self._tpl(T.GREETING, ctx), "other"))
         if rng.random() < 0.3:
-            units.append(Unit(self._tpl(T.HOOK, ctx), "other"))
+            hook = self._tpl(T.HOOK, ctx) if rng.random() < 0.5 else self._nat(T.HOOK_NATURAL, ctx, pool)
+            units.append(Unit(hook, "other"))
         if rng.random() > p_drop * 0.9:
-            units.append(Unit(self._tpl(T.THESIS, ctx), "thesis"))
+            thesis = self._tpl(T.THESIS, ctx) if rng.random() < 0.5 else self._nat(T.THESIS_NATURAL, ctx, pool)
+            units.append(Unit(thesis, "thesis"))
 
         use_signposts = rng.random() < 0.3 + 0.6 * q
         contradiction_slot = rng.randrange(n_claims) if rng.random() < 0.22 * (1 - q) and opp else -1
@@ -131,17 +165,39 @@ class SpeechComposer:
             prefix = None
             if use_signposts and rng.random() < 0.7:
                 bank = T.FIRST_PREFIX if i == 0 else (T.LAST_PREFIX if i == n_claims - 1 else T.MIDDLE_PREFIX)
+                if i > 0 and rng.random() < 0.25:
+                    bank = T.CASUAL_PREFIX
                 prefix = bank.pick(rng, self.split)
-            units.extend(argument_units(arg, "claim", prefix))
+            elif i > 0 and rng.random() < 0.15:
+                prefix = T.CASUAL_PREFIX.pick(rng, self.split)
+            if i != contradiction_slot and rng.random() < 0.12:
+                # a short, plain claim: templated wording must not mean "not a claim"
+                short = T.CLAIM_SHORT_PRO if stance > 0 else T.CLAIM_SHORT_CON
+                text = self._tpl(short, ctx)
+                if prefix:
+                    text = prefix + lower_first(text)
+                units.append(Unit(text, "claim", signposted=bool(prefix)))
+            else:
+                units.extend(argument_units(arg, "claim", prefix))
             if rng.random() > p_drop:
-                units.append(Unit(self._tpl(T.EVIDENCE, ctx), "evidence"))
+                evidence = (self._tpl(T.EVIDENCE, ctx) if rng.random() < 0.4
+                            else self._nat(T.EVIDENCE_NATURAL, ctx, pool))
+                units.append(Unit(evidence, "evidence"))
             if rng.random() < 0.3 + 0.3 * q:
-                units.append(Unit(self._tpl(T.REASONING, ctx), "reasoning"))
+                reasoning = (self._tpl(T.REASONING, ctx) if rng.random() < 0.4
+                             else self._nat(T.REASONING_NATURAL, ctx, pool))
+                units.append(Unit(reasoning, "reasoning"))
 
         if opp and rng.random() < 0.2 + 0.4 * q:
             opp_arg = rng.choice(opp)
             rctx = {**ctx, "opp": _strip_end(opp_arg.text)}
-            if rng.random() < 0.4:
+            if rng.random() < 0.65:
+                if rng.random() < 0.4:
+                    units.append(Unit(self._nat(T.REBUTTAL_ONE_LINE_NATURAL, rctx, pool), "rebuttal"))
+                else:
+                    units.append(Unit(self._nat(T.REBUTTAL_SETUP_NATURAL, rctx, pool), "rebuttal"))
+                    units.append(Unit(self._nat(T.REBUTTAL_RESPONSE_NATURAL, rctx, pool), "rebuttal"))
+            elif rng.random() < 0.4:
                 units.append(Unit(self._tpl(T.REBUTTAL_ONE_LINE, rctx), "rebuttal"))
             else:
                 units.append(Unit(self._tpl(T.REBUTTAL_SETUP, rctx), "rebuttal"))
@@ -161,7 +217,7 @@ class SpeechComposer:
             n_asides = 1
 
         if rng.random() > p_drop * 0.9:
-            units.append(Unit(self._tpl(T.CONCLUSION, ctx), "conclusion"))
+            units.append(Unit(self._conclusion(ctx, pool), "conclusion"))
         if rng.random() < 0.45:
             units.append(Unit(self._tpl(T.CLOSING, ctx), "other"))
 

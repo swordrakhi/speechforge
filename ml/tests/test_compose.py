@@ -44,3 +44,31 @@ def test_rubric_rewards_complete_structure():
     # the rubric is deterministic without noise
     c = comps[0]
     assert structure_rubric(c) == structure_rubric(c)
+
+
+def test_numbers_are_written_out_like_speech():
+    from speechforge_ml.data.templates import number_words, year_words
+
+    assert number_words(14) == "fourteen"
+    assert number_words(71) == "seventy one"
+    assert number_words(214) == "two hundred and fourteen"
+    assert number_words(2500) == "two thousand five hundred"
+    assert number_words(40_000) == "forty thousand"
+    assert year_words(2019) == "twenty nineteen"
+    assert year_words(2005) == "two thousand and five"
+    assert year_words(1998) == "nineteen ninety eight"
+    assert year_words(1905) == "nineteen oh five"
+
+
+def test_real_argument_text_appears_outside_claims():
+    """Natural wording must not identify claims: evidence, reasoning, rebuttals and
+    conclusions also carry real argument text, so the model has to learn the framing."""
+    topics = procedural_topics(seed=4)["train"]
+    composer = SpeechComposer(topics, "train", seed=9)
+    arg_texts = {a.text.rstrip(".!?").lower()[:40] for t in topics.values() for a in t.pro + t.con}
+    embedded = {role: 0 for role in ("evidence", "reasoning", "rebuttal", "conclusion")}
+    for _ in range(300):
+        for u in composer.compose().units:
+            if u.role in embedded and any(a in u.text.lower() for a in arg_texts):
+                embedded[u.role] += 1
+    assert all(n > 10 for n in embedded.values()), embedded
