@@ -1,6 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { FakeWS } from "../test/fakeWs";
 import { FEEDBACK } from "../test/fixtures";
 import { closeReason, useLiveSession } from "./useLiveSession";
 
@@ -22,36 +23,6 @@ vi.mock("../audio/recorder", () => {
   }
   return { MicStreamer, MicError };
 });
-
-class FakeWS {
-  static OPEN = 1;
-  static last: FakeWS;
-  readyState = 0;
-  binaryType = "blob";
-  sent: (string | ArrayBuffer)[] = [];
-  onopen: (() => void) | null = null;
-  onmessage: ((e: { data: string }) => void) | null = null;
-  onclose: ((e: { code: number }) => void) | null = null;
-  constructor(readonly url: string) {
-    FakeWS.last = this;
-    queueMicrotask(() => {
-      this.readyState = 1;
-      this.onopen?.();
-    });
-  }
-  send(data: string | ArrayBuffer) {
-    this.sent.push(data);
-  }
-  close() {
-    this.readyState = 3;
-  }
-  server(msg: object) {
-    return act(async () => this.onmessage?.({ data: JSON.stringify(msg) }));
-  }
-  json() {
-    return this.sent.filter((s): s is string => typeof s === "string").map((s) => JSON.parse(s));
-  }
-}
 
 beforeEach(() => {
   mic.fail = false;
