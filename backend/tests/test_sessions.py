@@ -42,3 +42,23 @@ def test_sessions_are_private(client, auth_headers):
 
 def test_score_requires_auth(client):
     assert client.post("/api/score", json={"transcript": TRANSCRIPT}).status_code == 401
+
+
+def test_upload_wav_is_transcribed_timed_and_saved(client, auth_headers):
+    from app.audio.pcm import pcm_to_wav
+    from tests.test_audio import synth_speech
+
+    wav = pcm_to_wav(synth_speech([(0.5, False), (4.0, True), (0.8, False), (4.0, True), (0.5, False)]))
+    r = client.post("/api/sessions/upload", files={"file": ("talk.wav", wav, "audio/wav")}, data={"topic": "transit"},
+                    headers=auth_headers)
+    assert r.status_code == 200, r.text
+    fb = r.json()
+    assert fb["transcriber"] == "mock-file" and not fb["pacing"]["estimated"]
+    assert abs(fb["duration_s"] - 9.8) < 0.05
+    assert {"transcription", "scoring", "total"} <= set(fb["latency_ms"])
+    assert client.get("/api/sessions", headers=auth_headers).json()[0]["input_mode"] == "upload"
+
+
+def test_upload_rejects_non_wav(client, auth_headers):
+    r = client.post("/api/sessions/upload", files={"file": ("x.mp3", b"ID3notawav", "audio/mpeg")}, headers=auth_headers)
+    assert r.status_code == 415

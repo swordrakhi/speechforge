@@ -1,19 +1,38 @@
 from __future__ import annotations
 
+import time
 import uuid
+import wave
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+    status,
+)
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.concurrency import run_in_threadpool
 
+from ..audio.pcm import duration_s, pcm_to_wav, wav_to_pcm16k
+from ..audio.vad import EnergyVAD
 from ..db import get_db
 from ..deps import current_user
 from ..models import PracticeSession, User
 from ..schemas import FeedbackOut, ScoreTextIn, SessionDetail, SessionSummary
 from ..services.persistence import save_feedback
+from ..transcription import StreamContext, TranscriptionError
 
 router = APIRouter(prefix="/api", tags=["sessions"])
+
+MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+MAX_UPLOAD_SECONDS = 360  # Wispr REST limit: 6 minutes
 
 
 def _summary(s: PracticeSession) -> dict:
@@ -40,6 +59,40 @@ async def score_text(body: ScoreTextIn, request: Request, user: User = Depends(c
         feedback.session_id = uuid.uuid4()
         await save_feedback(db, session_id=feedback.session_id, user_id=user.id, mode="practice",
                             input_mode="text", topic=body.topic, feedback=feedback)
+    return feedback
+
+
+@router.post("/sessions/upload", response_model=FeedbackOut)
+async def upload_recording(request: Request, file: UploadFile = File(...), topic: str | None = Form(None),
+                           user: User = Depends(current_user), db: AsyncSession = Depends(get_db)) -> FeedbackOut:
+    """Score a recorded WAV file: transcribe it (Wispr REST / OpenAI file API) and time it with the VAD."""
+    data = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "Recording is larger than 25 MB")
+    try:
+        pcm = wav_to_pcm16k(data)
+    except (wave.Error, ValueError, EOFError) as exc:
+        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Upload a PCM WAV recording") from exc
+    seconds = duration_s(pcm)
+    if seconds > MAX_UPLOAD_SECONDS:
+        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "Recordings are limited to 6 minutes")
+
+    t0 = time.perf_counter()
+    vad = EnergyVAD()
+    vad.feed(pcm)
+    transcriber = request.app.state.transcribers.file()
+    try:
+        text = await transcriber.transcribe(pcm_to_wav(pcm), context=StreamContext(topic=topic))
+    except TranscriptionError as exc:
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, str(exc)) from exc
+    t1 = time.perf_counter()
+    feedback = await run_in_threadpool(request.app.state.scoring.score, text, segments=vad.segments(),
+                                       duration_s=seconds, transcriber=transcriber.name)
+    feedback.latency_ms.update(transcription=round((t1 - t0) * 1000, 1),
+                               total=round((time.perf_counter() - t0) * 1000, 1))
+    feedback.session_id = uuid.uuid4()
+    await save_feedback(db, session_id=feedback.session_id, user_id=user.id, mode="practice", input_mode="upload",
+                        topic=topic, feedback=feedback)
     return feedback
 
 

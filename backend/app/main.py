@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import logging
 from contextlib import asynccontextmanager
 
+import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from openai import AsyncOpenAI
 
 from . import __version__
 from .config import Settings, get_settings
@@ -15,6 +18,7 @@ from .db import make_engine, make_sessionmaker
 from .models import Base
 from .routers import auth, health, sessions
 from .scoring.engine import ScoringEngine
+from .transcription.factory import Transcribers
 
 log = logging.getLogger("speechforge")
 
@@ -33,11 +37,28 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             async with engine.begin() as conn:
                 await conn.run_sync(Base.metadata.create_all)
         app.state.scoring = await asyncio.to_thread(ScoringEngine.load, settings.model_dir, settings.scorer_threads)
+
+        http = httpx.AsyncClient(timeout=httpx.Timeout(30.0, connect=5.0))
+        openai_client = (
+            AsyncOpenAI(api_key=settings.openai_api_key.get_secret_value(), base_url=settings.openai_base_url)  # type: ignore[union-attr]
+            if settings.openai_enabled else None
+        )
+        app.state.http = http
+        app.state.openai = openai_client
+        app.state.transcribers = Transcribers(settings, http, openai_client)
+        keep_warm = asyncio.create_task(app.state.transcribers.keep_warm())
+
         log.info("SpeechForge %s started (env=%s, model=%s, transcriber=%s)", __version__, settings.environment,
                  app.state.scoring.model_version, settings.transcriber)
         try:
             yield
         finally:
+            keep_warm.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await keep_warm
+            await http.aclose()
+            if openai_client is not None:
+                await openai_client.close()
             await engine.dispose()
 
     app = FastAPI(title="SpeechForge API", version=__version__, lifespan=lifespan)
