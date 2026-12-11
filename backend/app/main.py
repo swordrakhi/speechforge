@@ -16,7 +16,7 @@ from . import __version__
 from .config import Settings, get_settings
 from .db import make_engine, make_sessionmaker
 from .models import Base
-from .routers import auth, health, sessions
+from .routers import auth, health, live, sessions
 from .scoring.engine import ScoringEngine
 from .transcription.factory import Transcribers
 
@@ -72,6 +72,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router)
     app.include_router(auth.router)
     app.include_router(sessions.router)
+    app.include_router(live.router)
     return app
 
 
