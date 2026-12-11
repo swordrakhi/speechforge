@@ -8,6 +8,7 @@
 #   PROJECT                         default speechforge (must match the tf variable)
 #   IMAGE_TAG                       default: current git commit
 #   AUTO_APPROVE=1                  skip Terraform's confirmation prompt
+#   TF_INIT_ARGS                    extra `terraform init` flags, e.g. -backend-config=bucket=...
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -25,7 +26,8 @@ for cmd in aws terraform docker npm git; do need "$cmd"; done
 aws sts get-caller-identity --query Account --output text >/dev/null
 
 step "Terraform init"
-tf init -input=false
+# shellcheck disable=SC2086  # TF_INIT_ARGS is a list of flags
+tf init -input=false ${TF_INIT_ARGS:-}
 
 step "Creating the image registry and secret containers"
 tf apply -input=false -auto-approve -var "region=$REGION" -var "project=$PROJECT" \

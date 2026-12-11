@@ -31,9 +31,9 @@ resource "aws_ecs_task_definition" "backend" {
   }
 
   container_definitions = jsonencode([{
-    name      = "backend"
-    image     = "${aws_ecr_repository.backend.repository_url}:${var.image_tag}"
-    essential = true
+    name         = "backend"
+    image        = "${aws_ecr_repository.backend.repository_url}:${var.image_tag}"
+    essential    = true
     portMappings = [{ containerPort = 8000, protocol = "tcp" }]
     environment = [
       { name = "ENVIRONMENT", value = "prod" },
@@ -76,9 +76,10 @@ resource "aws_ecs_service" "backend" {
   health_check_grace_period_seconds = 90
 
   network_configuration {
-    subnets          = aws_subnet.public[*].id
-    security_groups  = [aws_security_group.backend.id]
-    assign_public_ip = true # no NAT gateway: tasks reach ECR/OpenAI/Wispr directly
+    subnets         = aws_subnet.public[*].id
+    security_groups = [aws_security_group.backend.id]
+    # no NAT gateway: tasks reach ECR, OpenAI and Wispr through their public IPs
+    assign_public_ip = true
   }
 
   load_balancer {

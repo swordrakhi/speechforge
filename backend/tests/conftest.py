@@ -14,6 +14,42 @@ sys.path.insert(0, str(ROOT / "ml"))
 from app.config import Settings  # noqa: E402
 
 REAL_MODEL_DIR = ROOT / "ml" / "artifacts"
+# CI sets this to a postgresql+asyncpg:// URL so the suite also runs on PostgreSQL
+# (JSONB, real UUID columns, asyncpg). Locally the tests use a fresh SQLite file.
+PG_URL = os.environ.get("SPEECHFORGE_TEST_DATABASE_URL")
+
+
+def reset_postgres(url: str) -> None:
+    """Drop every table so each test starts from an empty schema."""
+    import asyncio
+    import threading
+
+    from sqlalchemy import text
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    from app.models import Base
+
+    async def go() -> None:
+        engine = create_async_engine(url)
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.drop_all)
+            await conn.execute(text("DROP TABLE IF EXISTS alembic_version"))
+        await engine.dispose()
+
+    errors: list[BaseException] = []
+
+    def runner() -> None:
+        try:
+            asyncio.run(go())
+        except BaseException as exc:  # noqa: BLE001 - re-raised in the caller's thread
+            errors.append(exc)
+
+    # a fresh thread, because the calling thread may already be running an event loop
+    t = threading.Thread(target=runner)
+    t.start()
+    t.join()
+    if errors:
+        raise errors[0]
 
 
 @pytest.fixture(scope="session")
@@ -35,9 +71,11 @@ def model_dir(tmp_path_factory) -> Path:
 
 @pytest.fixture
 def settings(tmp_path, model_dir) -> Settings:
+    if PG_URL:
+        reset_postgres(PG_URL)
     return Settings(
         environment="test",
-        database_url=f"sqlite+aiosqlite:///{(tmp_path / 'test.db').as_posix()}",
+        database_url=PG_URL or f"sqlite+aiosqlite:///{(tmp_path / 'test.db').as_posix()}",
         auto_create_tables=True,
         jwt_secret="test-secret-that-is-at-least-32-bytes-long",
         model_dir=model_dir,

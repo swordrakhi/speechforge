@@ -13,7 +13,8 @@ resource "aws_lb" "main" {
   load_balancer_type = "application"
   subnets            = aws_subnet.public[*].id
   security_groups    = [aws_security_group.alb.id]
-  idle_timeout       = 3600 # live sessions and debates hold WebSockets open
+  # live sessions and debates hold WebSockets open
+  idle_timeout               = 3600
   drop_invalid_header_fields = true
 }
 

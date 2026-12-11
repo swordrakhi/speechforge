@@ -44,7 +44,9 @@ foreach ($cmd in "aws", "terraform", "docker", "npm", "git") {
 Invoke-Checked "aws" @("sts", "get-caller-identity", "--query", "Account", "--output", "text") | Out-Null
 
 Write-Step "Terraform init"
-Invoke-Tf @("init", "-input=false")
+$InitArgs = @("init", "-input=false")
+if ($env:TF_INIT_ARGS) { $InitArgs += $env:TF_INIT_ARGS -split "\s+" }
+Invoke-Tf $InitArgs
 
 Write-Step "Creating the image registry and secret containers"
 Invoke-Tf @("apply", "-input=false", "-auto-approve", "-var", "region=$Region", "-var", "project=$Project",

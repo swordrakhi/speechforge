@@ -2,6 +2,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.conftest import PG_URL, reset_postgres
+
 
 def register(client, email="ada@example.com", password="correct horse", name="Ada"):
     return client.post("/api/auth/register", json={"email": email, "password": password, "display_name": name})
@@ -60,3 +62,45 @@ def test_alembic_migration_matches_models(tmp_path, monkeypatch):
 @pytest.mark.parametrize("bad", ["", "x.y.z", "Bearer"])
 def test_garbage_tokens_rejected(client, bad):
     assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {bad}"}).status_code == 401
+
+
+@pytest.mark.skipif(not PG_URL, reason="set SPEECHFORGE_TEST_DATABASE_URL to run against PostgreSQL")
+def test_alembic_upgrade_and_downgrade_on_postgres(monkeypatch):
+    """Runs the real migration on PostgreSQL (JSONB, UUID, indexes), then reverses it."""
+    import asyncio
+
+    from alembic import command
+    from alembic.config import Config
+    from sqlalchemy import inspect
+    from sqlalchemy.ext.asyncio import create_async_engine
+
+    from app.config import get_settings
+    from app.models import Base
+
+    reset_postgres(PG_URL)
+    monkeypatch.setenv("DATABASE_URL", PG_URL)
+    get_settings.cache_clear()
+    cfg = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+
+    async def columns() -> dict[str, dict[str, str]]:
+        engine = create_async_engine(PG_URL)
+        async with engine.connect() as conn:
+            def read(sync_conn):
+                insp = inspect(sync_conn)
+                return {t: {c["name"]: str(c["type"]) for c in insp.get_columns(t)} for t in insp.get_table_names()}
+            out = await conn.run_sync(read)
+        await engine.dispose()
+        return out
+
+    try:
+        command.upgrade(cfg, "head")
+        tables = asyncio.run(columns())
+        for table in Base.metadata.sorted_tables:
+            assert set(tables[table.name]) == {c.name for c in table.columns}, table.name
+        assert tables["feedback"]["details"] == "JSONB"
+        assert tables["users"]["id"] == "UUID"
+        command.downgrade(cfg, "base")
+        assert set(asyncio.run(columns())) <= {"alembic_version"}
+    finally:
+        get_settings.cache_clear()
+        reset_postgres(PG_URL)
