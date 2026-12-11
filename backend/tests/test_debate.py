@@ -230,3 +230,11 @@ def test_debate_access_control(client, auth_headers):
     with pytest.raises(WebSocketDisconnect) as exc, client.websocket_connect(f"/ws/debate/{debate['id']}?token={other}") as ws:
         ws.receive_json()
     assert exc.value.code == 4404
+
+
+def test_clean_quote_strips_fillers_and_signposts():
+    from app.debate.agent import clean_quote
+
+    assert clean_quote("First, um, it cuts traffic, uh, a lot.") == "it cuts traffic, a lot"
+    assert clean_quote("Second, and also it helps families.") == "it helps families"
+    assert clean_quote("My second reason is that zoos are cruel!") == "zoos are cruel"

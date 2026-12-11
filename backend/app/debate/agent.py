@@ -18,6 +18,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from statistics import fmean
@@ -229,6 +230,33 @@ class OpenAIDebateAgent:
 
 
 # ----------------------------------------------------------------- offline
+_FILLED = re.compile(r"\b(?:um+|uh+|erm|er|ah|hmm+)\b,?\s*", re.IGNORECASE)
+_SIGNPOST = re.compile(
+    r"^(?:(?:first(?:ly)?|second(?:ly)?|third(?:ly)?|also|and|so|next|finally|moreover|furthermore|"
+    r"in addition|my (?:first|second|third|final) (?:point|reason) is(?: that)?)\b,?\s*)+",
+    re.IGNORECASE,
+)
+
+
+def clean_quote(text: str) -> str:
+    """Make a user's sentence quotable: drop filled pauses and leading signposts."""
+    text = _FILLED.sub("", text)
+    text = _SIGNPOST.sub("", text.strip())
+    return re.sub(r"\s{2,}", " ", text).strip().rstrip(".!? ")
+
+
+def best_moment(ctx: DebateContext) -> str:
+    """The user's first evidence sentence, else their thesis, else their first sentence."""
+    for role in ("evidence", "thesis"):
+        for t in ctx.turns:
+            if t.speaker == "user" and t.feedback:
+                for s in t.feedback.structure.sentences:
+                    if s.role == role:
+                        return s.text
+    first = next((t.text for t in ctx.turns if t.speaker == "user"), "")
+    return re.split(r"(?<=[.!?])\s+", first.strip(), maxsplit=1)[0][:300]
+
+
 class OfflineDebateAgent:
     """Template rebuttals grounded in the model's analysis. No network required."""
 
@@ -245,7 +273,7 @@ class OfflineDebateAgent:
         target = weak or (claims[0]["text"] if claims else None)
         parts = []
         if target:
-            quoted = lower_first(target.rstrip(".!? "))
+            quoted = lower_first(clean_quote(target))
             if weak:
                 parts.append(f"You told us that {quoted}. But you never backed that up with evidence, "
                              "and an assertion is not an argument.")
@@ -288,9 +316,9 @@ class OfflineDebateAgent:
             "summary": "Offline judge: the decision is based on SpeechForgeNet's structure and delivery scores.",
             "user_strengths": ["You completed every round of the debate."]
             + (["Your arguments were well organised."] if delivery.get("structure", 0) >= 70 else []),
-            "user_improvements": ([f"Back up claims like: \"{unsupported[0]}\""] if unsupported else [])
+            "user_improvements": ([f"Back up claims like: \"{clean_quote(unsupported[0])}.\""] if unsupported else [])
             + ["Answer your opponent's question directly before moving on."],
-            "best_user_moment": next((t.text[:200] for t in ctx.turns if t.speaker == "user"), ""),
+            "best_user_moment": best_moment(ctx),
             "delivery": delivery,
             "judge": self.name,
         }

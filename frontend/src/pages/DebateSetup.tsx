@@ -137,7 +137,7 @@ export function DebateSetup() {
             </div>
           </fieldset>
 
-          <div className="max-w-40">
+          <div className="max-w-72">
             <label htmlFor="rounds" className="label">
               Rounds
             </label>
