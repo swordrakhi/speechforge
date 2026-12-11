@@ -6,45 +6,49 @@
 3. a **pacing** score (0-100) from 12 prosody features;
 4. an **argument-structure** score (0-100).
 
-**Architecture.** A word-level Transformer encoder (4 layers, d=192) feeds the filler tagger. A 2-layer sentence-level Transformer feeds the role classifier, and attention pooling feeds the regression heads. It has 4,126,925 parameters, weights are stored in fp16, and it runs on CPU.
+**Architecture.** A word-level Transformer encoder (4 layers, d=192) feeds the filler tagger. A 2-layer sentence-level Transformer feeds the role classifier, and attention pooling feeds the regression heads. It has 4,261,133 parameters, weights are stored in fp16, and it runs on CPU.
 
-**Training data.** The training corpus has 10,000 semi-synthetic speeches. The claims are real, human-written arguments from [IBM Debater ArgQ-30k](https://huggingface.co/datasets/ibm-research/argument_quality_ranking_30k) (Gretz et al., AAAI 2020, CC-BY-3.0). The speech scaffolding around them comes from templates: theses, signposts, evidence, rebuttals and conclusions. Disfluencies and delivery timing are simulated by code. Labels come from the generator, and a transparent rubric turns them into scores. See `ml/data/CORPUS_STATS.md`.
+**Training data.** The training corpus has 10,000 semi-synthetic speeches. The argument text comes from real, human-written arguments in [IBM Debater ArgQ-30k](https://huggingface.co/datasets/ibm-research/argument_quality_ranking_30k) (Gretz et al., AAAI 2020, CC-BY-3.0).
+- **Claims** are those arguments.
+- **Evidence, reasoning, rebuttals and conclusions** often contain them too, wrapped in varied framing such as "a 2019 study found that …", "Critics say …, but …" or "In short, …". The rest come from template banks.
+- **Numbers** appear as digits, as words or as vague quantities.
+- **Disfluencies and delivery timing** are simulated by code. Labels come from the generator, and a transparent rubric turns them into scores. See `ml/data/CORPUS_STATS.md`.
 
 ## Held-out test results
 
-The test set has 1,500 speeches (233,816 words). They cover 15 motions never seen in training and also use held-out template phrasings.
+The test set has 1,500 speeches (249,445 words). They cover 15 motions never seen in training and also use held-out template phrasings.
 
 ### Filler words (word-level)
 
 | detector | precision | recall | F1 |
 |---|---|---|---|
-| **SpeechForgeNet** | 0.863 | 0.971 | **0.913** |
-| comma/position heuristic | 0.996 | 0.616 | 0.761 |
-| naive filler lexicon | 0.829 | 0.804 | 0.817 |
+| **SpeechForgeNet** | 0.856 | 0.970 | **0.910** |
+| comma/position heuristic | 0.973 | 0.612 | 0.751 |
+| naive filler lexicon | 0.836 | 0.800 | 0.818 |
 
-- Accuracy on ambiguous words such as "like", "so", "right" and "kind of" (5,385 occurrences): model **0.816** vs heuristic 0.642.
-- Filler events per speech, mean absolute error: model **1.03**, heuristic 1.91, lexicon 1.25.
+- Accuracy on ambiguous words such as "like", "so", "right" and "kind of" (5,781 occurrences): model **0.809** vs heuristic 0.615.
+- Filler events per speech, mean absolute error: model **1.14**, heuristic 2.03, lexicon 1.32.
 
 ### Sentence roles
-Accuracy **0.926**, macro-F1 **0.927**.
+Accuracy **0.907**, macro-F1 **0.915**.
 
 | role | F1 |
 |---|---|
-| thesis | 0.955 |
-| claim | 0.906 |
-| evidence | 0.996 |
-| reasoning | 0.856 |
-| rebuttal | 0.896 |
-| transition | 0.889 |
-| conclusion | 0.985 |
-| other | 0.934 |
+| thesis | 0.974 |
+| claim | 0.879 |
+| evidence | 0.978 |
+| reasoning | 0.821 |
+| rebuttal | 0.872 |
+| transition | 0.902 |
+| conclusion | 0.949 |
+| other | 0.943 |
 
 ### Scores (0-100 scale)
 
 | head | MAE | Spearman | predict-the-mean MAE |
 |---|---|---|---|
-| pacing | **2.00** | 0.975 | 14.86 |
-| structure | **7.36** | 0.900 | 17.73 |
+| pacing | **2.03** | 0.972 | 14.55 |
+| structure | **6.99** | 0.903 | 17.23 |
 
 
 ## Hand-written speeches (out-of-template check)
@@ -57,26 +61,26 @@ Both sets were written by the project's developer. They are a sanity check, not 
 
 | set | speeches | sentences | role accuracy | macro-F1 |
 |---|---|---|---|---|
-| holdout | 8 | 60 | **0.300** | 0.230 |
-| dev | 16 | 126 | **0.381** | 0.430 |
+| holdout | 8 | 60 | **0.583** | 0.553 |
+| dev | 16 | 126 | **0.651** | 0.705 |
 
 Per-role results on the holdout set:
 
 | role | sentences | precision | recall | F1 |
 |---|---|---|---|---|
-| thesis | 7 | 1.00 | 0.14 | 0.25 |
-| claim | 12 | 0.24 | 0.75 | 0.36 |
-| evidence | 11 | 0.00 | 0.00 | 0.00 |
-| reasoning | 6 | 0.11 | 0.17 | 0.13 |
-| rebuttal | 10 | 0.40 | 0.20 | 0.27 |
+| thesis | 7 | 1.00 | 0.71 | 0.83 |
+| claim | 12 | 0.36 | 0.75 | 0.49 |
+| evidence | 11 | 1.00 | 0.27 | 0.43 |
+| reasoning | 6 | 0.20 | 0.33 | 0.25 |
+| rebuttal | 10 | 1.00 | 0.60 | 0.75 |
 | transition | 1 | 0.00 | 0.00 | 0.00 |
-| conclusion | 8 | 0.00 | 0.00 | 0.00 |
-| other | 5 | 0.71 | 1.00 | 0.83 |
+| conclusion | 8 | 1.00 | 0.62 | 0.77 |
+| other | 5 | 0.83 | 1.00 | 0.91 |
 
-Most common confusions: evidence -> claim: 10; rebuttal -> claim: 7; reasoning -> claim: 5; conclusion -> claim: 4. The gap between these numbers and the test split shows how much of the test score comes from generator-specific phrasing.
+Most common confusions: evidence -> claim: 6; reasoning -> claim: 4; claim -> reasoning: 3; rebuttal -> claim: 2. The gap between these numbers and the test split shows how much of the test score comes from generator-specific phrasing.
 
 ### Latency
-Measured end to end through `SpeechScorer.analyze` (tokenise, run the model, decode), on CPU with 2 threads over 200 test speeches: p50 **18.19 ms**, p95 **30.14 ms**.
+Measured end to end through `SpeechScorer.analyze` (tokenise, run the model, decode), on CPU with 2 threads over 200 test speeches: p50 **12.83 ms**, p95 **21.17 ms**.
 
 ## Limitations (read before relying on the scores)
 - **The labels are synthetic.** Filler and role labels are exact for the generated text. Real speech is messier: see the hand-written results above for a realistic picture of sentence-role accuracy.

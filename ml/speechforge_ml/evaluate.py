@@ -247,7 +247,11 @@ def model_card(m: dict, n_params: int) -> str:
 
 **Architecture.** A word-level Transformer encoder (4 layers, d=192) feeds the filler tagger. A 2-layer sentence-level Transformer feeds the role classifier, and attention pooling feeds the regression heads. It has {n_params:,} parameters, weights are stored in fp16, and it runs on CPU.
 
-**Training data.** The training corpus has {m["model_meta"].get("n_train", "?"):,} semi-synthetic speeches. The claims are real, human-written arguments from [IBM Debater ArgQ-30k](https://huggingface.co/datasets/ibm-research/argument_quality_ranking_30k) (Gretz et al., AAAI 2020, CC-BY-3.0). The speech scaffolding around them comes from templates: theses, signposts, evidence, rebuttals and conclusions. Disfluencies and delivery timing are simulated by code. Labels come from the generator, and a transparent rubric turns them into scores. See `ml/data/CORPUS_STATS.md`.
+**Training data.** The training corpus has {m["model_meta"].get("n_train", "?"):,} semi-synthetic speeches. The argument text comes from real, human-written arguments in [IBM Debater ArgQ-30k](https://huggingface.co/datasets/ibm-research/argument_quality_ranking_30k) (Gretz et al., AAAI 2020, CC-BY-3.0).
+- **Claims** are those arguments.
+- **Evidence, reasoning, rebuttals and conclusions** often contain them too, wrapped in varied framing such as "a 2019 study found that …", "Critics say …, but …" or "In short, …". The rest come from template banks.
+- **Numbers** appear as digits, as words or as vague quantities.
+- **Disfluencies and delivery timing** are simulated by code. Labels come from the generator, and a transparent rubric turns them into scores. See `ml/data/CORPUS_STATS.md`.
 
 ## Held-out test results
 

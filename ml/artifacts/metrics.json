@@ -1,10 +1,10 @@
 {
   "split": "test",
   "n_speeches": 1500,
-  "n_word_tokens": 233816,
+  "n_word_tokens": 249445,
   "model_meta": {
-    "trained_at": "2026-12-11T19:35:59+00:00",
-    "epoch": 5,
+    "trained_at": "2026-12-11T20:48:56+00:00",
+    "epoch": 6,
     "corpus_source": "ibm-argq-30k",
     "n_train": 10000,
     "prosody_features": [
@@ -35,44 +35,44 @@
   "filler": {
     "token_level": {
       "model": {
-        "precision": 0.8626,
-        "recall": 0.9705,
-        "f1": 0.9134
+        "precision": 0.8564,
+        "recall": 0.97,
+        "f1": 0.9096
       },
       "heuristic_baseline": {
-        "precision": 0.9959,
-        "recall": 0.6159,
-        "f1": 0.7611
+        "precision": 0.9727,
+        "recall": 0.6123,
+        "f1": 0.7515
       },
       "lexicon_baseline": {
-        "precision": 0.8294,
-        "recall": 0.8043,
-        "f1": 0.8167
+        "precision": 0.8355,
+        "recall": 0.8002,
+        "f1": 0.8175
       }
     },
     "ambiguous_words_accuracy": {
-      "n": 5385,
-      "model": 0.8162,
-      "heuristic_baseline": 0.6423
+      "n": 5781,
+      "model": 0.8095,
+      "heuristic_baseline": 0.6149
     },
     "events_per_speech_mae": {
-      "model": 1.033,
-      "heuristic_baseline": 1.905,
-      "lexicon_baseline": 1.248
+      "model": 1.137,
+      "heuristic_baseline": 2.028,
+      "lexicon_baseline": 1.319
     }
   },
   "roles": {
-    "accuracy": 0.9257,
-    "macro_f1": 0.9269,
+    "accuracy": 0.9071,
+    "macro_f1": 0.9146,
     "per_class_f1": {
-      "thesis": 0.9545,
-      "claim": 0.9063,
-      "evidence": 0.9957,
-      "reasoning": 0.8557,
-      "rebuttal": 0.896,
-      "transition": 0.8891,
-      "conclusion": 0.9847,
-      "other": 0.9336
+      "thesis": 0.974,
+      "claim": 0.8793,
+      "evidence": 0.978,
+      "reasoning": 0.8205,
+      "rebuttal": 0.8715,
+      "transition": 0.9023,
+      "conclusion": 0.9487,
+      "other": 0.9425
     },
     "confusion": {
       "labels": [
@@ -87,84 +87,84 @@
       ],
       "matrix": [
         [
-          975,
-          52,
+          1031,
+          7,
           0,
-          12,
+          1,
+          2,
           0,
-          0,
-          8,
+          10,
           0
-        ],
-        [
-          4,
-          4285,
-          1,
-          199,
-          43,
-          2,
-          2,
-          6
-        ],
-        [
-          0,
-          3,
-          3091,
-          0,
-          1,
-          0,
-          0,
-          0
-        ],
-        [
-          1,
-          335,
-          19,
-          2256,
-          63,
-          39,
-          4,
-          9
-        ],
-        [
-          0,
-          60,
-          2,
-          22,
-          840,
-          0,
-          0,
-          1
-        ],
-        [
-          0,
-          17,
-          1,
-          20,
-          0,
-          549,
-          0,
-          48
         ],
         [
           16,
+          4056,
+          18,
+          406,
+          57,
           1,
-          0,
-          0,
-          0,
-          0,
-          1064,
-          1
+          18,
+          7
         ],
         [
           0,
-          161,
-          0,
+          29,
+          3018,
           38,
-          3,
-          10,
+          9,
+          0,
+          2,
+          0
+        ],
+        [
           1,
-          1955
+          316,
+          19,
+          2322,
+          46,
+          11,
+          9,
+          10
+        ],
+        [
+          1,
+          41,
+          5,
+          55,
+          844,
+          0,
+          9,
+          2
+        ],
+        [
+          3,
+          44,
+          13,
+          29,
+          0,
+          568,
+          0,
+          18
+        ],
+        [
+          13,
+          23,
+          1,
+          12,
+          12,
+          0,
+          1027,
+          1
+        ],
+        [
+          1,
+          130,
+          2,
+          63,
+          10,
+          4,
+          1,
+          2040
         ]
       ]
     }
@@ -172,66 +172,66 @@
   "scores": {
     "pacing": {
       "model": {
-        "mae": 2.002,
-        "rmse": 2.594,
-        "pearson": 0.9897,
-        "spearman": 0.975
+        "mae": 2.027,
+        "rmse": 2.588,
+        "pearson": 0.9901,
+        "spearman": 0.9724
       },
-      "mean_baseline_mae": 14.863
+      "mean_baseline_mae": 14.549
     },
     "structure": {
       "model": {
-        "mae": 7.36,
-        "rmse": 9.766,
-        "pearson": 0.8933,
-        "spearman": 0.9005
+        "mae": 6.986,
+        "rmse": 9.397,
+        "pearson": 0.8935,
+        "spearman": 0.9032
       },
-      "mean_baseline_mae": 17.729
+      "mean_baseline_mae": 17.225
     }
   },
   "latency_cpu": {
     "samples": 200,
     "threads": 2,
-    "p50_ms": 18.19,
-    "p95_ms": 30.14,
-    "max_ms": 46.76
+    "p50_ms": 12.83,
+    "p95_ms": 21.17,
+    "max_ms": 27.34
   },
   "handwritten": {
     "holdout": {
       "n_speeches": 8,
       "n_sentences": 60,
-      "accuracy": 0.3,
-      "macro_f1": 0.2304,
+      "accuracy": 0.5833,
+      "macro_f1": 0.5533,
       "per_class": {
         "thesis": {
           "n": 7,
           "precision": 1.0,
-          "recall": 0.143,
-          "f1": 0.25
+          "recall": 0.714,
+          "f1": 0.833
         },
         "claim": {
           "n": 12,
-          "precision": 0.237,
+          "precision": 0.36,
           "recall": 0.75,
-          "f1": 0.36
+          "f1": 0.486
         },
         "evidence": {
           "n": 11,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0
+          "precision": 1.0,
+          "recall": 0.273,
+          "f1": 0.429
         },
         "reasoning": {
           "n": 6,
-          "precision": 0.111,
-          "recall": 0.167,
-          "f1": 0.133
+          "precision": 0.2,
+          "recall": 0.333,
+          "f1": 0.25
         },
         "rebuttal": {
           "n": 10,
-          "precision": 0.4,
-          "recall": 0.2,
-          "f1": 0.267
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
         },
         "transition": {
           "n": 1,
@@ -241,62 +241,62 @@
         },
         "conclusion": {
           "n": 8,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0.0
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.769
         },
         "other": {
           "n": 5,
-          "precision": 0.714,
+          "precision": 0.833,
           "recall": 1.0,
-          "f1": 0.833
+          "f1": 0.909
         }
       },
       "most_common_confusions": [
-        "evidence -> claim: 10",
-        "rebuttal -> claim: 7",
-        "reasoning -> claim: 5",
-        "conclusion -> claim: 4",
-        "thesis -> claim: 3",
-        "conclusion -> reasoning: 3"
+        "evidence -> claim: 6",
+        "reasoning -> claim: 4",
+        "claim -> reasoning: 3",
+        "rebuttal -> claim: 2",
+        "evidence -> reasoning: 2",
+        "thesis -> claim: 2"
       ],
       "misaligned": []
     },
     "dev": {
       "n_speeches": 16,
       "n_sentences": 126,
-      "accuracy": 0.381,
-      "macro_f1": 0.4298,
+      "accuracy": 0.6508,
+      "macro_f1": 0.7052,
       "per_class": {
         "thesis": {
           "n": 14,
-          "precision": 1.0,
-          "recall": 0.214,
-          "f1": 0.353
+          "precision": 0.909,
+          "recall": 0.714,
+          "f1": 0.8
         },
         "claim": {
           "n": 27,
-          "precision": 0.266,
-          "recall": 0.63,
-          "f1": 0.374
+          "precision": 0.5,
+          "recall": 0.741,
+          "f1": 0.597
         },
         "evidence": {
           "n": 23,
-          "precision": 1.0,
-          "recall": 0.043,
-          "f1": 0.083
+          "precision": 0.875,
+          "recall": 0.609,
+          "f1": 0.718
         },
         "reasoning": {
           "n": 14,
-          "precision": 0.261,
-          "recall": 0.429,
-          "f1": 0.324
+          "precision": 0.2,
+          "recall": 0.286,
+          "f1": 0.235
         },
         "rebuttal": {
           "n": 19,
-          "precision": 0.625,
-          "recall": 0.526,
-          "f1": 0.571
+          "precision": 0.857,
+          "recall": 0.632,
+          "f1": 0.727
         },
         "transition": {
           "n": 3,
@@ -306,24 +306,24 @@
         },
         "conclusion": {
           "n": 16,
-          "precision": 0.667,
-          "recall": 0.125,
-          "f1": 0.211
+          "precision": 0.923,
+          "recall": 0.75,
+          "f1": 0.828
         },
         "other": {
           "n": 10,
-          "precision": 0.462,
-          "recall": 0.6,
-          "f1": 0.522
+          "precision": 0.778,
+          "recall": 0.7,
+          "f1": 0.737
         }
       },
       "most_common_confusions": [
-        "evidence -> claim: 19",
-        "claim -> reasoning: 9",
-        "conclusion -> claim: 8",
         "reasoning -> claim: 7",
-        "thesis -> claim: 5",
-        "rebuttal -> claim: 5"
+        "claim -> reasoning: 6",
+        "evidence -> reasoning: 5",
+        "rebuttal -> claim: 4",
+        "conclusion -> reasoning: 3",
+        "evidence -> claim: 3"
       ],
       "misaligned": []
     }
