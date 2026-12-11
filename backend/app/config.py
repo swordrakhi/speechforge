@@ -11,6 +11,7 @@ from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+DEV_JWT_SECRET = "dev-secret-change-me"
 
 
 class Settings(BaseSettings):
@@ -26,10 +27,11 @@ class Settings(BaseSettings):
     db_name: str = "speechforge"
     db_user: str | None = None
     db_password: SecretStr | None = None
+    db_ssl: bool = False  # RDS for PostgreSQL 15+ enforces TLS (rds.force_ssl=1)
     auto_create_tables: bool = False  # tests/dev convenience; production uses Alembic
 
     # --- auth
-    jwt_secret: SecretStr = SecretStr("dev-secret-change-me")
+    jwt_secret: SecretStr = SecretStr(DEV_JWT_SECRET)
     jwt_expire_minutes: int = 60 * 24
     cors_origins: str = "http://localhost:5173,http://localhost:8080"
 
@@ -61,6 +63,15 @@ class Settings(BaseSettings):
             self.database_url = (
                 f"postgresql+asyncpg://{quote(self.db_user, safe='')}:{pwd}@{self.db_host}:{self.db_port}/{self.db_name}"
             )
+            if self.db_ssl:
+                self.database_url += "?ssl=require"
+        return self
+
+    @model_validator(mode="after")
+    def _require_real_secret_in_prod(self) -> Settings:
+        secret = self.jwt_secret.get_secret_value()
+        if self.environment == "prod" and (secret == DEV_JWT_SECRET or len(secret) < 32):
+            raise ValueError("JWT_SECRET must be set to a random string of at least 32 characters in production")
         return self
 
     @property

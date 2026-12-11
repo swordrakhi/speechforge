@@ -1,0 +1,48 @@
+# Local full stack: http://localhost:8080
+#   cp .env.example .env   # optional: add OPENAI_API_KEY / WISPR_API_KEY
+#   docker compose up --build
+name: speechforge
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-speechforge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-speechforge}
+      POSTGRES_DB: ${POSTGRES_DB:-speechforge}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ENVIRONMENT: dev
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-speechforge}:${POSTGRES_PASSWORD:-speechforge}@db:5432/${POSTGRES_DB:-speechforge}
+      CORS_ORIGINS: http://localhost:8080
+      TRANSCRIBER: ${TRANSCRIBER:-mock}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

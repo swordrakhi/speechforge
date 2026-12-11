@@ -1,0 +1,19 @@
+# Build context for backend/Dockerfile is the repo root (it needs ml/ too).
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+.env
+.env.*
+!.env.example
+ml/data
+ml/runs
+ml/tests
+backend/tests
+frontend
+infra
+scripts
+bench-results
