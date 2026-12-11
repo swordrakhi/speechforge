@@ -25,10 +25,16 @@
   --color-bad: #b42335;
   --color-bad-soft: #fbe6e9;
 
-  /* Data marks: score categories and transcript annotations */
-  --color-pacing: #2552d0;
-  --color-fillers: #c2410c;
-  --color-structure: #0f7a6c;
+  /* Data marks. Categorical slots are the validated dataviz reference palette,
+     assigned in this fixed order (checked against these surfaces with
+     validate_palette.js). Meters use slot 1 on a lighter step of the same ramp. */
+  --color-series-1: #257de0;
+  --color-series-2: #f47230;
+  --color-series-3: #00b894;
+  --color-series-4: #f2a600;
+  --color-meter-track: #cce3fd;
+  --color-grid: #e7e7e7;
+  --color-axis: #c2c2c2;
   --color-filler-mark: #fde3c8;
 }
 
@@ -53,9 +59,13 @@
     --color-bad: #f2808f;
     --color-bad-soft: #3a1820;
 
-    --color-pacing: #7c9cf5;
-    --color-fillers: #f0915a;
-    --color-structure: #4fc6b4;
+    --color-series-1: #338ced;
+    --color-series-2: #e76624;
+    --color-series-3: #00a888;
+    --color-series-4: #d28e05;
+    --color-meter-track: #0e3d7e;
+    --color-grid: #263042;
+    --color-axis: #474747;
     --color-filler-mark: #5a3412;
   }
 }

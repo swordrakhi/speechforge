@@ -4,6 +4,8 @@ import { Layout } from "./components/Layout";
 import { RequireAuth } from "./components/RequireAuth";
 import { AuthPage } from "./pages/AuthPage";
 import { Home } from "./pages/Home";
+import { Practice } from "./pages/Practice";
+import { SessionPage } from "./pages/SessionPage";
 
 export function App() {
   return (
@@ -18,6 +20,8 @@ export function App() {
         }
       >
         <Route index element={<Home />} />
+        <Route path="practice" element={<Practice />} />
+        <Route path="sessions/:id" element={<SessionPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
