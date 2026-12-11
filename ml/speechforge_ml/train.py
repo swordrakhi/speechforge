@@ -75,7 +75,7 @@ def validate(model: SpeechForgeNet, data: list[Encoded], batch_size: int = 64) -
     batches = make_batches(lengths, batch_size, random.Random(0), shuffle=False)
     for b in batches:
         batch = collate([data[i] for i in b])
-        out = model(batch["input_ids"], batch["sent_ids"], batch["prosody"])
+        out = model(batch["input_ids"], batch["sent_ids"], batch["prosody"], batch["lex"])
         loss, parts = compute_loss(out, batch)
         tot["loss"] += loss.item() * len(b)
         for k, v in parts.items():
@@ -165,7 +165,7 @@ def main(argv: list[str] | None = None) -> int:
         running: dict[str, float] = {}
         for step, b in enumerate(make_batches(lengths, args.batch_size, rng), 1):
             batch = collate([train[i] for i in b])
-            out = model(batch["input_ids"], batch["sent_ids"], batch["prosody"])
+            out = model(batch["input_ids"], batch["sent_ids"], batch["prosody"], batch["lex"])
             loss, parts = compute_loss(out, batch)
             opt.zero_grad(set_to_none=True)
             loss.backward()

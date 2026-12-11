@@ -76,7 +76,7 @@ def evaluate(corpus: Path, artifacts: Path, split: str = "test", latency_samples
     pace_pred, struct_pred = np.zeros(len(data)), np.zeros(len(data))
     for b in make_batches([len(e.input_ids) for e in data], 64, random.Random(0), shuffle=False):
         batch = collate([data[i] for i in b])
-        out = model(batch["input_ids"], batch["sent_ids"], batch["prosody"])
+        out = model(batch["input_ids"], batch["sent_ids"], batch["prosody"], batch["lex"])
         pred = out["filler_logits"].argmax(-1)
         for row, i in enumerate(b):
             model_tags[i] = pred[row, : len(data[i].input_ids)].numpy()

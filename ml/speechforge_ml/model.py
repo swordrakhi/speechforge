@@ -1,6 +1,6 @@
 """SpeechForgeNet: one Transformer encoder with three kinds of output.
 
-    tokens ─► Transformer encoder (4 layers) ─┬─► per-token filler/disfluency tagger
+    tokens + lexical cues ─► Transformer encoder (4 layers) ─┬─► per-token filler/disfluency tagger
                                               ├─► mean-pool per sentence ─► sentence Transformer (2 layers)
                                               │        └─► per-sentence rhetorical-role classifier
                                               └─► attention pool (document vector)
@@ -20,6 +20,7 @@ from torch import Tensor, nn
 
 from .features import PROSODY_FEATURES
 from .labels import ROLES
+from .lexical import N_LEX
 
 
 @dataclass
@@ -35,6 +36,7 @@ class ModelConfig:
     max_sentences: int = 64
     n_roles: int = len(ROLES)
     n_prosody: int = len(PROSODY_FEATURES)
+    n_lex: int = N_LEX
     prosody_mean: list[float] = field(default_factory=lambda: [0.0] * len(PROSODY_FEATURES))
     prosody_std: list[float] = field(default_factory=lambda: [1.0] * len(PROSODY_FEATURES))
 
@@ -61,6 +63,7 @@ class SpeechForgeNet(nn.Module):
         d = cfg.d_model
         self.tok_emb = nn.Embedding(cfg.vocab_size, d, padding_idx=0)
         self.pos_emb = nn.Embedding(cfg.max_len, d)
+        self.lex_proj = nn.Linear(cfg.n_lex, d) if cfg.n_lex else None
         self.emb_drop = nn.Dropout(cfg.dropout)
         self.encoder = _encoder(cfg, cfg.n_layers)
         self.enc_norm = nn.LayerNorm(d)
@@ -80,18 +83,24 @@ class SpeechForgeNet(nn.Module):
         self.register_buffer("prosody_mean", torch.tensor(cfg.prosody_mean, dtype=torch.float32))
         self.register_buffer("prosody_std", torch.tensor(cfg.prosody_std, dtype=torch.float32).clamp(min=1e-6))
 
-    def forward(self, input_ids: Tensor, sent_ids: Tensor, prosody: Tensor) -> dict[str, Tensor]:
+    def forward(self, input_ids: Tensor, sent_ids: Tensor, prosody: Tensor, lex: Tensor | None = None) -> dict[str, Tensor]:
         """
         input_ids: (B, T) token ids, 0 = padding
         sent_ids:  (B, T) sentence index per token, -1 = padding
         prosody:   (B, P) raw prosody features (normalised inside the model)
+        lex:       (B, T, n_lex) per-token lexical cues (see lexical.py)
         """
         B, T = input_ids.shape
         device = input_ids.device
         pad_mask = input_ids.eq(0)
 
         pos = torch.arange(T, device=device).clamp(max=self.cfg.max_len - 1)
-        x = self.emb_drop(self.tok_emb(input_ids) + self.pos_emb(pos)[None])
+        x = self.tok_emb(input_ids) + self.pos_emb(pos)[None]
+        if self.lex_proj is not None:
+            if lex is None:
+                lex = torch.zeros(B, T, self.cfg.n_lex, device=device)
+            x = x + self.lex_proj(lex)
+        x = self.emb_drop(x)
         h = self.enc_norm(self.encoder(x, src_key_padding_mask=pad_mask))
         filler_logits = self.filler_head(h)
 

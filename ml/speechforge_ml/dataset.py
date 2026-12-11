@@ -17,6 +17,7 @@ from torch import Tensor
 
 from .features import feature_vector
 from .labels import ROLE2ID
+from .lexical import N_LEX, lexical_features
 from .text import sentence_ids, tokenize
 from .tokenizer import Vocab
 
@@ -30,6 +31,7 @@ class Encoded:
     filler: list[int]
     is_word: list[bool]
     roles: list[int]
+    lex: list[list[float]]
     prosody: list[float]
     pacing: float
     structure: float
@@ -67,6 +69,7 @@ def encode_record(rec: dict, vocab: Vocab, max_len: int = 512) -> Encoded:
         filler=[1 if t.start in filler_starts else 0 for t in toks],
         is_word=[t.is_word for t in toks],
         roles=roles,
+        lex=lexical_features(toks),
         prosody=feature_vector(rec["prosody"]),
         pacing=float(rec["pacing"]),
         structure=float(rec["structure"]),
@@ -82,6 +85,7 @@ def collate(batch: list[Encoded]) -> dict[str, Tensor]:
     filler = torch.full((B, T), IGNORE, dtype=torch.long)
     word_mask = torch.zeros(B, T, dtype=torch.bool)
     roles = torch.full((B, S), IGNORE, dtype=torch.long)
+    lex = torch.zeros(B, T, N_LEX, dtype=torch.float32)
     for i, e in enumerate(batch):
         n = len(e.input_ids)
         input_ids[i, :n] = torch.tensor(e.input_ids)
@@ -89,12 +93,15 @@ def collate(batch: list[Encoded]) -> dict[str, Tensor]:
         filler[i, :n] = torch.tensor(e.filler)
         word_mask[i, :n] = torch.tensor(e.is_word)
         roles[i, : len(e.roles)] = torch.tensor(e.roles)
+        if n:
+            lex[i, :n] = torch.tensor(e.lex, dtype=torch.float32)
     return {
         "input_ids": input_ids,
         "sent_ids": sent_ids,
         "filler": filler,
         "word_mask": word_mask,
         "roles": roles,
+        "lex": lex,
         "prosody": torch.tensor([e.prosody for e in batch], dtype=torch.float32),
         "pacing": torch.tensor([e.pacing for e in batch], dtype=torch.float32) / 100.0,
         "structure": torch.tensor([e.structure for e in batch], dtype=torch.float32) / 100.0,

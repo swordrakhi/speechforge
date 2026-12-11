@@ -18,6 +18,7 @@ import torch
 
 from .features import Segment, feature_vector, prosody_features, segments_from_text
 from .labels import FILLED_PAUSES, ROLES
+from .lexical import lexical_features
 from .model import ModelConfig, SpeechForgeNet
 from .text import Token, normalize_text, sentence_ids, split_sentences, tokenize
 from .tokenizer import Vocab
@@ -128,11 +129,14 @@ class SpeechScorer:
         B, T = len(chunks), max(b - a for a, b in chunks)
         input_ids = torch.zeros(B, T, dtype=torch.long)
         chunk_sids = torch.full((B, T), -1, dtype=torch.long)
+        lex = torch.zeros(B, T, self.model.cfg.n_lex, dtype=torch.float32)
         for i, (a, b) in enumerate(chunks):
             input_ids[i, : b - a] = torch.tensor(self.vocab.encode(toks[a:b]))
             chunk_sids[i, : b - a] = torch.tensor([s - sids[a] for s in sids[a:b]])
+            if self.model.cfg.n_lex:
+                lex[i, : b - a] = torch.tensor(lexical_features(toks[a:b]), dtype=torch.float32)
         prosody = torch.tensor([feature_vector(feats)] * B, dtype=torch.float32)
-        out = self.model(input_ids, chunk_sids, prosody)
+        out = self.model(input_ids, chunk_sids, prosody, lex)
 
         filler_p = torch.softmax(out["filler_logits"], -1)[..., 1]
         role_p = torch.softmax(out["role_logits"], -1)
