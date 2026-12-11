@@ -15,8 +15,9 @@ from openai import AsyncOpenAI
 from . import __version__
 from .config import Settings, get_settings
 from .db import make_engine, make_sessionmaker
+from .debate.agent import OfflineDebateAgent, OpenAIDebateAgent
 from .models import Base
-from .routers import auth, health, live, sessions
+from .routers import auth, debates, health, live, sessions
 from .scoring.engine import ScoringEngine
 from .transcription.factory import Transcribers
 
@@ -46,6 +47,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         app.state.http = http
         app.state.openai = openai_client
         app.state.transcribers = Transcribers(settings, http, openai_client)
+        app.state.debate_agent = (
+            OpenAIDebateAgent(openai_client, settings.openai_debate_model, settings.openai_judge_model)
+            if openai_client is not None else OfflineDebateAgent()
+        )
         keep_warm = asyncio.create_task(app.state.transcribers.keep_warm())
 
         log.info("SpeechForge %s started (env=%s, model=%s, transcriber=%s)", __version__, settings.environment,
@@ -73,6 +78,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(auth.router)
     app.include_router(sessions.router)
     app.include_router(live.router)
+    app.include_router(debates.router)
     return app
 
 
