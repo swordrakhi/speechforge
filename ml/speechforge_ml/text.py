@@ -12,7 +12,7 @@ from dataclasses import dataclass
 
 _TOKEN_RE = re.compile(
     r"[A-Za-z]+(?:['\-][A-Za-z]+)*"  # words, contractions, hyphenated words
-    r"|\d+(?:[.,]\d+)*%?"  # numbers, decimals, percentages
+    r"|\d+(?:[.,]\d+)*(?:%|[A-Za-z]+)?"  # numbers, decimals, percentages, 14th, 1990s
     r"|[^\sA-Za-z\d]"  # any single punctuation / symbol character
 )
 _QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-"})

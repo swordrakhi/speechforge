@@ -72,7 +72,11 @@ def argument_units(arg: Argument, role: str, prefix: str | None = None) -> list[
 
 
 def _strip_end(text: str) -> str:
-    return lower_first(text).rstrip(" .!?")
+    """First sentence of an argument, lower-cased and without final punctuation,
+    ready to be embedded in a template ("Some say that {opp}, but ...")."""
+    sents = split_sentences(text)
+    first = sents[0].text if sents else text
+    return lower_first(first).rstrip(" .!?")
 
 
 class SpeechComposer:
