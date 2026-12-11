@@ -43,6 +43,10 @@ export function shortDate(iso: string): string {
   return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
 
+export function timeOnly(iso: string): string {
+  return new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+}
+
 export function dateTime(iso: string): string {
   return new Date(iso).toLocaleString(undefined, {
     month: "short",
