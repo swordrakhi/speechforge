@@ -1,0 +1,1377 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T00:20:05+00:00",
+  "title": "Design System: SpeechForge",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Backstage Gray",
+        "canonical": "#f6f7f9",
+        "oklch": "oklch(97.6% 0.003 264.5)",
+        "dark": "#0d1118",
+        "cssVar": "--color-canvas",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ],
+        "system": "backstage"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "dark": "#151b25",
+        "cssVar": "--color-surface",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "system": "backstage"
+      },
+      "sunken": {
+        "role": "neutral",
+        "displayName": "Recessed Gray",
+        "canonical": "#eef0f4",
+        "oklch": "oklch(95.5% 0.006 264.5)",
+        "dark": "#1c2431",
+        "cssVar": "--color-sunken",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#606165",
+          "#818286",
+          "#a3a5a8",
+          "#c8c9cb",
+          "#eeeeef"
+        ],
+        "system": "backstage"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dfe3ea",
+        "oklch": "oklch(91.5% 0.010 261.8)",
+        "dark": "#354157",
+        "cssVar": "--color-line",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232528",
+          "#3f4247",
+          "#5e6167",
+          "#7f8289",
+          "#a2a5ab",
+          "#c7c9cd",
+          "#edeef0"
+        ],
+        "system": "backstage"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#141a24",
+        "oklch": "oklch(21.7% 0.022 260.5)",
+        "dark": "#e8ecf2",
+        "cssVar": "--color-ink",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#21252c",
+          "#3c424c",
+          "#5a626e",
+          "#7b8390",
+          "#9ea5b1",
+          "#c4c9d2",
+          "#eceff2"
+        ],
+        "system": "backstage"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#5b6474",
+        "oklch": "oklch(50.1% 0.028 262.0)",
+        "dark": "#a3adbd",
+        "cssVar": "--color-muted",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#21252d",
+          "#3b424f",
+          "#596271",
+          "#798393",
+          "#9da5b4",
+          "#c3c9d4",
+          "#eceff3"
+        ],
+        "system": "backstage"
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#8a93a3",
+        "oklch": "oklch(66.1% 0.026 262.1)",
+        "dark": "#747f91",
+        "cssVar": "--color-faint",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#21252d",
+          "#3c424e",
+          "#596270",
+          "#7a8392",
+          "#9ea5b3",
+          "#c4c9d4",
+          "#eceff3"
+        ],
+        "system": "backstage"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Podium Blue",
+        "canonical": "#2552d0",
+        "oklch": "oklch(49.1% 0.201 264.7)",
+        "dark": "#7c9cf5",
+        "cssVar": "--color-accent",
+        "tonalRamp": [
+          "#030920",
+          "#071c5e",
+          "#12349b",
+          "#2753cf",
+          "#4578f7",
+          "#79a2fc",
+          "#b0c9fe",
+          "#e7efff"
+        ],
+        "system": "backstage"
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Podium Blue Deep",
+        "canonical": "#1b3fa6",
+        "oklch": "oklch(41.3% 0.171 264.8)",
+        "dark": "#a5bcff",
+        "cssVar": "--color-accent-strong",
+        "tonalRamp": [
+          "#040a1d",
+          "#0b1f56",
+          "#1a398e",
+          "#3058bf",
+          "#4f7ce6",
+          "#7aa2fc",
+          "#b0c9fe",
+          "#e7efff"
+        ],
+        "system": "backstage"
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Podium Tint",
+        "canonical": "#e6ecfb",
+        "oklch": "oklch(94.3% 0.021 268.4)",
+        "dark": "#1f2b4a",
+        "cssVar": "--color-accent-soft",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#22252b",
+          "#3e424c",
+          "#5c616e",
+          "#7d828f",
+          "#a0a5b1",
+          "#c5c9d2",
+          "#edeef2"
+        ],
+        "system": "backstage"
+      },
+      "good": {
+        "role": "status",
+        "displayName": "Good",
+        "canonical": "#157f4a",
+        "oklch": "oklch(52.7% 0.123 155.0)",
+        "dark": "#5fcf92",
+        "cssVar": "--color-good",
+        "tonalRamp": [
+          "#020f06",
+          "#022e17",
+          "#064f2c",
+          "#027541",
+          "#399761",
+          "#6cb988",
+          "#a3d8b4",
+          "#dff5e6"
+        ],
+        "system": "backstage"
+      },
+      "good-soft": {
+        "role": "status",
+        "displayName": "Good Soft",
+        "canonical": "#e3f4ea",
+        "oklch": "oklch(95.2% 0.022 160.2)",
+        "dark": "#15301f",
+        "cssVar": "--color-good-soft",
+        "tonalRamp": [
+          "#090c0a",
+          "#202723",
+          "#3a453f",
+          "#57655d",
+          "#78877e",
+          "#9ba9a1",
+          "#c2ccc6",
+          "#ebf0ed"
+        ],
+        "system": "backstage"
+      },
+      "warn": {
+        "role": "status",
+        "displayName": "Warn",
+        "canonical": "#a35a00",
+        "oklch": "oklch(54.2% 0.127 60.2)",
+        "dark": "#f0b35c",
+        "cssVar": "--color-warn",
+        "tonalRamp": [
+          "#150801",
+          "#3a1c00",
+          "#633500",
+          "#8e4f07",
+          "#b86e26",
+          "#d7945c",
+          "#eebe98",
+          "#feeadb"
+        ],
+        "system": "backstage"
+      },
+      "warn-soft": {
+        "role": "status",
+        "displayName": "Warn Soft",
+        "canonical": "#fdf0dc",
+        "oklch": "oklch(96.0% 0.030 78.8)",
+        "dark": "#33260f",
+        "cssVar": "--color-warn-soft",
+        "tonalRamp": [
+          "#0d0b08",
+          "#2a241b",
+          "#494133",
+          "#6a604f",
+          "#8c816f",
+          "#aea494",
+          "#d0c8bd",
+          "#f1eee9"
+        ],
+        "system": "backstage"
+      },
+      "bad": {
+        "role": "status",
+        "displayName": "Bad",
+        "canonical": "#b42335",
+        "oklch": "oklch(50.4% 0.179 20.7)",
+        "dark": "#f2808f",
+        "cssVar": "--color-bad",
+        "tonalRamp": [
+          "#1a0304",
+          "#4b030e",
+          "#7d091e",
+          "#af2133",
+          "#d74a53",
+          "#f6797b",
+          "#fdb3b1",
+          "#ffe9e8"
+        ],
+        "system": "backstage"
+      },
+      "bad-soft": {
+        "role": "status",
+        "displayName": "Bad Soft",
+        "canonical": "#fbe6e9",
+        "oklch": "oklch(94.3% 0.023 7.7)",
+        "dark": "#3a1820",
+        "cssVar": "--color-bad-soft",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#2b2224",
+          "#4c3e40",
+          "#6d5c5f",
+          "#8f7d80",
+          "#b1a0a3",
+          "#d2c6c7",
+          "#f2edee"
+        ],
+        "system": "backstage"
+      },
+      "series-1": {
+        "role": "data",
+        "displayName": "Chart Blue",
+        "canonical": "#257de0",
+        "oklch": "oklch(59.2% 0.171 254.8)",
+        "dark": "#338ced",
+        "cssVar": "--color-series-1",
+        "tonalRamp": [
+          "#010b1d",
+          "#02244c",
+          "#05417f",
+          "#025fb9",
+          "#2d82e4",
+          "#61a7fe",
+          "#a7ccfc",
+          "#e4f0fe"
+        ],
+        "system": "backstage"
+      },
+      "series-2": {
+        "role": "data",
+        "displayName": "Chart Orange",
+        "canonical": "#f47230",
+        "oklch": "oklch(69.8% 0.177 44.3)",
+        "dark": "#e76624",
+        "cssVar": "--color-series-2",
+        "tonalRamp": [
+          "#1a0400",
+          "#411601",
+          "#6e2a04",
+          "#a03f01",
+          "#d35604",
+          "#f1824f",
+          "#feb696",
+          "#ffe9e0"
+        ],
+        "system": "backstage"
+      },
+      "series-3": {
+        "role": "data",
+        "displayName": "Chart Teal",
+        "canonical": "#00b894",
+        "oklch": "oklch(69.7% 0.135 172.1)",
+        "dark": "#00a888",
+        "cssVar": "--color-series-3",
+        "tonalRamp": [
+          "#000f0a",
+          "#002d22",
+          "#014e3e",
+          "#0a725b",
+          "#13987b",
+          "#47bc9d",
+          "#91dbc3",
+          "#d9f6ec"
+        ],
+        "system": "backstage"
+      },
+      "series-4": {
+        "role": "data",
+        "displayName": "Chart Gold",
+        "canonical": "#f2a600",
+        "oklch": "oklch(77.9% 0.164 75.9)",
+        "dark": "#d28e05",
+        "cssVar": "--color-series-4",
+        "tonalRamp": [
+          "#130900",
+          "#342100",
+          "#5a3b00",
+          "#825805",
+          "#ac760c",
+          "#d79727",
+          "#eec17f",
+          "#ffebd1"
+        ],
+        "system": "backstage"
+      },
+      "meter-track": {
+        "role": "data",
+        "displayName": "Meter Track",
+        "canonical": "#cce3fd",
+        "oklch": "oklch(90.7% 0.043 251.5)",
+        "dark": "#0e3d7e",
+        "cssVar": "--color-meter-track",
+        "tonalRamp": [
+          "#080c10",
+          "#1c2631",
+          "#334455",
+          "#506379",
+          "#70859c",
+          "#95a7bc",
+          "#bdcbda",
+          "#e9eff6"
+        ],
+        "system": "backstage"
+      },
+      "grid": {
+        "role": "data",
+        "displayName": "Grid",
+        "canonical": "#e7e7e7",
+        "oklch": "oklch(92.8% 0.000 89.9)",
+        "dark": "#263042",
+        "cssVar": "--color-grid",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "system": "backstage"
+      },
+      "axis": {
+        "role": "data",
+        "displayName": "Axis",
+        "canonical": "#c2c2c2",
+        "oklch": "oklch(81.4% 0.000 89.9)",
+        "dark": "#474747",
+        "cssVar": "--color-axis",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "system": "backstage"
+      },
+      "filler-mark": {
+        "role": "data",
+        "displayName": "Filler Highlight",
+        "canonical": "#fde3c8",
+        "oklch": "oklch(93.0% 0.046 68.3)",
+        "dark": "#5a3412",
+        "cssVar": "--color-filler-mark",
+        "tonalRamp": [
+          "#0e0a06",
+          "#2e2316",
+          "#503e2b",
+          "#735d45",
+          "#957e66",
+          "#b6a18b",
+          "#d5c6b7",
+          "#f4ede7"
+        ],
+        "system": "backstage"
+      },
+      "stage-50": {
+        "role": "stage",
+        "displayName": "Rinse",
+        "canonical": "#eef9ff",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-50"
+      },
+      "stage-100": {
+        "role": "stage",
+        "displayName": "Pale Cerulean",
+        "canonical": "#d9f1ff",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-100"
+      },
+      "stage-200": {
+        "role": "stage",
+        "displayName": "Ice",
+        "canonical": "#ace2ff",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-200"
+      },
+      "stage-300": {
+        "role": "stage",
+        "displayName": "Sky",
+        "canonical": "#7acdf7",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-300"
+      },
+      "stage-400": {
+        "role": "stage",
+        "displayName": "Haze",
+        "canonical": "#48b3e4",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-400"
+      },
+      "stage-500": {
+        "role": "stage",
+        "displayName": "Cerulean",
+        "canonical": "#0398cd",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-500"
+      },
+      "stage-600": {
+        "role": "stage",
+        "displayName": "Deep Cerulean",
+        "canonical": "#0679a9",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-600"
+      },
+      "stage-700": {
+        "role": "stage",
+        "displayName": "Harbor",
+        "canonical": "#016086",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-700"
+      },
+      "stage-800": {
+        "role": "stage",
+        "displayName": "Depth",
+        "canonical": "#034562",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-800"
+      },
+      "stage-900": {
+        "role": "stage",
+        "displayName": "Abyss",
+        "canonical": "#012d41",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-900"
+      },
+      "stage-950": {
+        "role": "stage",
+        "displayName": "Stage Ink",
+        "canonical": "#001926",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-950"
+      },
+      "stage-975": {
+        "role": "stage",
+        "displayName": "Night",
+        "canonical": "#000e18",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ],
+        "cssVar": "--color-stage-975"
+      },
+      "stage-white": {
+        "role": "stage",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "system": "stage",
+        "tonalRamp": [
+          "#001926",
+          "#012d41",
+          "#034562",
+          "#016086",
+          "#0679a9",
+          "#48b3e4",
+          "#ace2ff",
+          "#eef9ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Overall score numeral; the recording timer uses it at 3rem with tabular numerals.",
+        "system": "backstage"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Home greeting and History stat values; debate verdict scores use 2.25rem.",
+        "system": "backstage"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Page titles in the page header.",
+        "system": "backstage"
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Card headings: Coaching tips, Pacing, Filler words, Structure.",
+        "system": "backstage"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default copy, definition lists, alerts.",
+        "system": "backstage"
+      },
+      "body-reading": {
+        "displayName": "Body Reading",
+        "purpose": "The annotated transcript; tall leading leaves room for inline chips and marks.",
+        "system": "backstage"
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, nav items, segmented options, form labels.",
+        "system": "backstage"
+      },
+      "control-lg": {
+        "displayName": "Control Large",
+        "purpose": "The record button.",
+        "system": "backstage"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase eyebrows above scores and sections.",
+        "system": "backstage"
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Chart ticks and meter scale labels; role chips at 600 uppercase.",
+        "system": "backstage"
+      },
+      "stage-display": {
+        "displayName": "Stage Display",
+        "purpose": "Section headings; 62% width, 860, uppercase. Hero clamp(3rem,1.6rem+4.6vw,5.75rem); section heads clamp(2.75rem,1.2rem+4.6vw,5.5rem).",
+        "system": "stage"
+      },
+      "stage-giant": {
+        "displayName": "Stage Giant",
+        "purpose": "Decorative background words SPEAK, FORGE, Again at 30-42vw; aria-hidden.",
+        "system": "stage"
+      },
+      "stage-figure": {
+        "displayName": "Stage Figure",
+        "purpose": "Engineering figures and the live pace reading; tabular lining numerals.",
+        "system": "stage"
+      },
+      "stage-title": {
+        "displayName": "Stage Title",
+        "purpose": "Beat titles, the Forge rebuttal, the demo verdict, the wordmark; 75% width.",
+        "system": "stage"
+      },
+      "stage-ui": {
+        "displayName": "Stage UI",
+        "purpose": "Buttons, nav and labels; 87% width, uppercase, tracking 0.06em.",
+        "system": "stage"
+      },
+      "stage-lead": {
+        "displayName": "Stage Lead",
+        "purpose": "The paragraph under each display heading.",
+        "system": "stage"
+      },
+      "stage-body": {
+        "displayName": "Stage Body",
+        "purpose": "Running text at a 60ch measure.",
+        "system": "stage"
+      },
+      "stage-caption": {
+        "displayName": "Stage Caption",
+        "purpose": "Figure captions, the wave caption, chart legends.",
+        "system": "stage"
+      }
+    },
+    "shadows": [
+      {
+        "name": "tooltip-float",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Trend-chart tooltip only; everything else is flat.",
+        "system": "backstage"
+      },
+      {
+        "name": "stage-wave-cast",
+        "value": "radial-gradient(closest-side, rgb(0 25 38 / 0.42), rgb(0 25 38 / 0)); filter blur(14px)",
+        "purpose": "Ellipse under the wave; shifts, widens and darkens with voice energy.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-window",
+        "value": "0 1px 0 0 rgb(0 25 38 / 0.06), 0 30px 60px -30px rgb(0 25 38 / 0.45), 0 0 0 1px rgb(0 25 38 / 0.08)",
+        "purpose": "The app window in practice.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-pipeline-card",
+        "value": "0 1px 0 rgb(0 25 38 / 0.06), 0 0 0 1px rgb(0 25 38 / 0.1)",
+        "purpose": "White step cards on Rinse.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-button-white",
+        "value": "0 10px 24px -12px rgb(0 25 38 / 0.45)",
+        "purpose": "Lifts the white pill off Cerulean.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-outline-ring",
+        "value": "inset 0 0 0 2px #001926",
+        "purpose": "Outline button border.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-record-pulse",
+        "value": "0 0 0 0 rgb(255 255 255 / 0.55) to 0 0 0 14px rgb(255 255 255 / 0), 1.6s infinite",
+        "purpose": "Stop button while the mic is live.",
+        "system": "stage"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default easing for color transitions (150ms).",
+        "system": "backstage"
+      },
+      {
+        "name": "duration-color",
+        "value": "150ms",
+        "purpose": "Hover and active color changes on buttons, nav and segmented options.",
+        "system": "backstage"
+      },
+      {
+        "name": "duration-meter",
+        "value": "500ms",
+        "purpose": "Meter fill width and pace-marker position.",
+        "system": "backstage"
+      },
+      {
+        "name": "duration-level",
+        "value": "75ms",
+        "purpose": "Live microphone level meter.",
+        "system": "backstage"
+      },
+      {
+        "name": "spin",
+        "value": "1s linear infinite",
+        "purpose": "Spinner while connecting or scoring.",
+        "system": "backstage"
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation/transition-duration 0.01ms",
+        "purpose": "Global prefers-reduced-motion override.",
+        "system": "backstage"
+      },
+      {
+        "name": "stage-ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single stage easing curve.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-rise",
+        "value": "1100ms, 70ms stagger",
+        "purpose": "Giant letters rise from 105% after fonts load.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-word-to-number",
+        "value": "600ms opacity / 800ms transform; digits 420ms",
+        "purpose": "SPEAK cross-fades into the live wpm.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-wave-in",
+        "value": "1400ms after 250ms",
+        "purpose": "Wave entrance from 97% scale.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-pace-marker",
+        "value": "700ms",
+        "purpose": "Pace marker position.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-drift",
+        "value": "translateX 7% to -7%, animation-timeline view()",
+        "purpose": "Giant section words; only with no-preference motion.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-window-zoom",
+        "value": "1000ms; region dim 600ms to 0.28 opacity, saturate 0.3",
+        "purpose": "App window follows the active beat.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-beat-dim",
+        "value": "500ms to 0.35",
+        "purpose": "Inactive beats from 1024px.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-stream",
+        "value": "280ms per word",
+        "purpose": "Forge rebuttal streams in.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-grow",
+        "value": "bars 1200ms; dots 500ms, 18ms stagger",
+        "purpose": "Engineering charts on first view.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-button",
+        "value": "200ms; 1px press",
+        "purpose": "Button color, shadow and press.",
+        "system": "stage"
+      },
+      {
+        "name": "stage-reduced-motion",
+        "value": "0.01ms override; drift off; wave still until live, no ripple",
+        "purpose": "prefers-reduced-motion.",
+        "system": "stage"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px",
+        "system": "stage"
+      }
+    ],
+    "backdrop": [
+      {
+        "name": "header-glass",
+        "value": "background rgb(255 255 255 / 0.9); backdrop-filter blur(8px)",
+        "purpose": "Sticky header only."
+      }
+    ],
+    "focusRing": {
+      "value": "2px solid var(--color-accent); outline-offset 2px",
+      "purpose": "All interactive elements."
+    },
+    "stageGrounds": [
+      {
+        "section": "hero",
+        "ground": "stage-500"
+      },
+      {
+        "section": "practice",
+        "ground": "stage-100"
+      },
+      {
+        "section": "forge",
+        "ground": "stage-975"
+      },
+      {
+        "section": "engineering",
+        "ground": "stage-50"
+      },
+      {
+        "section": "close",
+        "ground": "stage-500"
+      }
+    ],
+    "stageFocusRing": {
+      "value": "2px solid var(--ring, #001926); outline-offset 3px; radius 4px",
+      "purpose": "--ring is stage-950 by default, stage-200 on Forge, stage-700 on engineering."
+    },
+    "stageContrast": [
+      {
+        "pair": "white on stage-500",
+        "ratio": "~3.3:1",
+        "use": "display type only"
+      },
+      {
+        "pair": "stage-950 on stage-500",
+        "ratio": "~6.1:1",
+        "use": "small text"
+      },
+      {
+        "pair": "stage-900 on stage-500",
+        "ratio": "4.39:1",
+        "use": "never text"
+      },
+      {
+        "pair": "stage-300 on stage-975",
+        "ratio": "~11:1",
+        "use": "small labels"
+      },
+      {
+        "pair": "stage-400 on stage-500 / stage-900 on stage-975",
+        "ratio": "n/a",
+        "use": "giant decoration only, never behind white display type"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one next action on a screen: Sign in, Score, Start speaking.",
+      "html": "<button class=\"ds-btn-primary\">Score transcript</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; padding: 8px 16px; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; border: 1px solid transparent; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), color 150ms cubic-bezier(0.4,0,0.2,1); background: var(--color-accent, #2552d0); color: #ffffff; } .ds-btn-primary:hover { background: var(--color-accent-strong, #1b3fa6); } .ds-btn-primary:active { background: var(--color-accent-strong, #1b3fa6); transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-accent, #2552d0); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }",
+      "system": "backstage"
+    },
+    {
+      "name": "Record Button",
+      "kind": "button",
+      "refersTo": "button-record",
+      "description": "Signature control on Practice: a round dot to start, a square to stop.",
+      "html": "<button class=\"ds-btn-record\"><span class=\"ds-btn-record__dot\" aria-hidden=\"true\"></span>Start speaking</button>",
+      "css": ".ds-btn-record { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; padding: 8px 16px; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; border: 1px solid transparent; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), color 150ms cubic-bezier(0.4,0,0.2,1); padding: 12px 24px; font-size: 1rem; line-height: 1.5rem; background: var(--color-accent, #2552d0); color: #ffffff; } .ds-btn-record__dot { width: 12px; height: 12px; border-radius: 9999px; background: currentColor; } .ds-btn-record:hover { background: var(--color-accent-strong, #1b3fa6); } .ds-btn-record:active { transform: translateY(1px); } .ds-btn-record:focus-visible { outline: 2px solid var(--color-accent, #2552d0); outline-offset: 2px; }",
+      "system": "backstage"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Alternative actions next to a primary one.",
+      "html": "<button class=\"ds-btn-secondary\">Practice again</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; padding: 8px 16px; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; border: 1px solid transparent; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), color 150ms cubic-bezier(0.4,0,0.2,1); background: var(--color-surface, #ffffff); color: var(--color-ink, #141a24); border-color: var(--color-line, #dfe3ea); } .ds-btn-secondary:hover { background: var(--color-sunken, #eef0f4); } .ds-btn-secondary:active { background: var(--color-sunken, #eef0f4); transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-accent, #2552d0); outline-offset: 2px; }",
+      "system": "backstage"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis actions: Discard, Sign out.",
+      "html": "<button class=\"ds-btn-ghost\">Discard</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; padding: 8px 16px; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; border: 1px solid transparent; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4,0,0.2,1), color 150ms cubic-bezier(0.4,0,0.2,1); background: transparent; color: var(--color-muted, #5b6474); } .ds-btn-ghost:hover { background: var(--color-sunken, #eef0f4); color: var(--color-ink, #141a24); } .ds-btn-ghost:active { background: var(--color-sunken, #eef0f4); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--color-accent, #2552d0); outline-offset: 2px; }",
+      "system": "backstage"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Bordered field with label above; the border turns Podium Blue on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">Topic</span><input class=\"ds-input\" placeholder=\"e.g. School uniforms should be optional\"></label>",
+      "css": ".ds-field { display: block; font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-field__label { display: block; margin-bottom: 4px; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--color-ink, #141a24); } .ds-input { width: 100%; box-sizing: border-box; border-radius: 8px; border: 1px solid var(--color-line, #dfe3ea); background: var(--color-surface, #ffffff); padding: 8px 12px; font: 400 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--color-ink, #141a24); } .ds-input::placeholder { color: var(--color-faint, #8a93a3); } .ds-input:hover { border-color: var(--color-faint, #8a93a3); } .ds-input:focus-visible { outline: none; border-color: var(--color-accent, #2552d0); }",
+      "system": "backstage"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Sticky translucent bar: logo tile, wordmark, nav items; active item is Podium Blue Deep on Podium Tint.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav__brand\" href=\"#\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#2552d0\"/><path d=\"M16 6a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0v-6a4 4 0 0 0-4-4Zm-7 10h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V26h-2v-3.1A7 7 0 0 1 9 16Z\" fill=\"#ffffff\"/></svg>SpeechForge</a><nav class=\"ds-nav__items\"><a class=\"ds-nav__item\" href=\"#\">Home</a><a class=\"ds-nav__item is-active\" aria-current=\"page\" href=\"#\">Practice</a><a class=\"ds-nav__item\" href=\"#\">Debate</a><a class=\"ds-nav__item\" href=\"#\">History</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 24px; height: 56px; padding: 0 16px; background: rgb(255 255 255 / 0.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-line, #dfe3ea); font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-nav__brand { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--color-ink, #141a24); text-decoration: none; } .ds-nav__items { display: flex; gap: 4px; } .ds-nav__item { border-radius: 6px; padding: 6px 12px; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--color-muted, #5b6474); text-decoration: none; transition: background-color 150ms, color 150ms; } .ds-nav__item:hover { background: var(--color-sunken, #eef0f4); color: var(--color-ink, #141a24); } .ds-nav__item:active { background: var(--color-sunken, #eef0f4); } .ds-nav__item:focus-visible { outline: 2px solid var(--color-accent, #2552d0); outline-offset: 2px; } .ds-nav__item.is-active { background: var(--color-accent-soft, #e6ecfb); color: var(--color-accent-strong, #1b3fa6); }",
+      "system": "backstage"
+    },
+    {
+      "name": "Score Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Signature results card: eyebrow, display numeral, band, and a meter beside it.",
+      "html": "<section class=\"ds-card ds-score\"><div><p class=\"ds-eyebrow\">Overall</p><p class=\"ds-score__num\">78</p><p class=\"ds-score__band\">out of 100 · <strong>Strong</strong></p></div><div class=\"ds-meter\"><div class=\"ds-meter__row\"><span>Pacing</span><span class=\"ds-meter__fig\">84</span></div><div class=\"ds-meter__track\" role=\"meter\" aria-valuenow=\"84\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-label=\"Pacing\"><div class=\"ds-meter__fill\" style=\"width:84%\"></div></div></div></section>",
+      "css": ".ds-card { background: var(--color-surface, #ffffff); border: 1px solid var(--color-line, #dfe3ea); border-radius: 12px; padding: 24px; font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--color-ink, #141a24); } .ds-score { display: grid; grid-template-columns: minmax(0, 14rem) 1fr; gap: 24px; align-items: center; } .ds-eyebrow { margin: 0; font: 600 0.75rem/1rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: 0.025em; text-transform: uppercase; color: var(--color-muted, #5b6474); } .ds-score__num { margin: 4px 0 0; font: 600 3.75rem/1 Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: -0.025em; } .ds-score__band { margin: 4px 0 0; font: 400 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--color-muted, #5b6474); } .ds-score__band strong { font-weight: 500; color: var(--color-ink, #141a24); } .ds-meter__row { display: flex; justify-content: space-between; margin-bottom: 6px; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-meter__fig { font-weight: 600; font-variant-numeric: tabular-nums; } .ds-meter__track { height: 8px; border-radius: 9999px; background: var(--color-meter-track, #cce3fd); overflow: hidden; } .ds-meter__fill { height: 100%; border-radius: 9999px; background: var(--color-series-1, #257de0); transition: width 500ms; } .ds-card:hover { border-color: var(--color-line, #dfe3ea); } .ds-card:focus-visible { outline: 2px solid var(--color-accent, #2552d0); outline-offset: 2px; } .ds-card:active { border-color: var(--color-line, #dfe3ea); }",
+      "system": "backstage"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "nav-item",
+      "description": "Practice input switcher: bordered frame with nav-item styled options.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\" aria-label=\"Input\"><button class=\"ds-seg__opt is-active\" role=\"tab\" aria-selected=\"true\">Speak</button><button class=\"ds-seg__opt\" role=\"tab\" aria-selected=\"false\">Paste a transcript</button><button class=\"ds-seg__opt\" role=\"tab\" aria-selected=\"false\">Upload a WAV</button></div>",
+      "css": ".ds-seg { display: inline-flex; padding: 4px; border-radius: 8px; border: 1px solid var(--color-line, #dfe3ea); background: var(--color-surface, #ffffff); } .ds-seg__opt { border: 0; background: transparent; border-radius: 6px; padding: 6px 12px; font: 500 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--color-muted, #5b6474); cursor: pointer; } .ds-seg__opt:hover { color: var(--color-ink, #141a24); } .ds-seg__opt:active { background: var(--color-sunken, #eef0f4); } .ds-seg__opt:focus-visible { outline: 2px solid var(--color-accent, #2552d0); outline-offset: 2px; } .ds-seg__opt.is-active { background: var(--color-accent-soft, #e6ecfb); color: var(--color-accent-strong, #1b3fa6); }",
+      "system": "backstage"
+    },
+    {
+      "name": "Annotated Transcript Line",
+      "kind": "chip",
+      "refersTo": "role-chip",
+      "description": "Inline role chips and filler highlights on Body Reading text.",
+      "html": "<p class=\"ds-transcript\"><span class=\"ds-chip ds-chip--claim\">Claim<span class=\"ds-chip__note\"> · needs evidence</span></span>Uniforms are <mark class=\"ds-filler\">like</mark> expensive for families. <span class=\"ds-chip ds-chip--evidence\">Evidence</span>A full set costs over two hundred dollars.</p>",
+      "css": ".ds-transcript { margin: 0; font: 400 1rem/2rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--color-ink, #141a24); } .ds-chip { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; border: 1px solid var(--color-line, #dfe3ea); font: 600 0.6875rem/1rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; letter-spacing: 0.025em; text-transform: uppercase; color: var(--color-muted, #5b6474); vertical-align: 1px; } .ds-chip--claim { border-color: rgb(37 82 208 / 0.5); color: var(--color-accent-strong, #1b3fa6); } .ds-chip--evidence { border-color: rgb(21 127 74 / 0.5); color: var(--color-good, #157f4a); } .ds-chip__note { font-weight: 400; text-transform: none; } .ds-filler { background: var(--color-filler-mark, #fde3c8); color: var(--color-ink, #141a24); border-radius: 4px; padding: 0 2px; text-decoration: underline dotted 1px; text-underline-offset: 4px; } .ds-chip:hover { border-color: currentColor; } .ds-chip:focus-visible { outline: 2px solid var(--color-accent, #2552d0); outline-offset: 2px; } .ds-chip:active { border-color: currentColor; }",
+      "system": "backstage"
+    },
+    {
+      "name": "Alert",
+      "kind": "custom",
+      "refersTo": "alert-bad",
+      "description": "Tone-soft fill, 30% tone border, tone text; bad, warn, good, info.",
+      "html": "<div class=\"ds-alert\" role=\"alert\">Microphone access was blocked. Allow it in your browser and try again.</div>",
+      "css": ".ds-alert { border-radius: 8px; border: 1px solid rgb(180 35 53 / 0.3); background: var(--color-bad-soft, #fbe6e9); color: var(--color-bad, #b42335); padding: 8px 12px; font: 400 0.875rem/1.25rem Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; } .ds-alert:hover { border-color: rgb(180 35 53 / 0.45); } .ds-alert:focus-visible { outline: 2px solid var(--color-accent, #2552d0); outline-offset: 2px; } .ds-alert:active { border-color: rgb(180 35 53 / 0.45); }",
+      "system": "backstage"
+    },
+    {
+      "name": "Stage White Button",
+      "kind": "button",
+      "refersTo": "stage-button-white",
+      "system": "stage",
+      "description": "Primary action on Cerulean: Try it, Run it yourself.",
+      "html": "<div class=\"ds-stage-ground\"><button class=\"ds-stage-btn ds-stage-btn--white\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm-6 9a6 6 0 0 0 12 0M12 18v3\"/></svg>Try it</button></div>",
+      "css": ".ds-stage-ground { background: #0398cd; padding: 24px; } .ds-stage-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 9999px; font-family: Archivo, 'Arial Narrow', ui-sans-serif, system-ui, sans-serif; font-stretch: 87%; font-weight: 700; font-size: 0.9375rem; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; cursor: pointer; transition: background-color 200ms cubic-bezier(0.16,1,0.3,1), color 200ms cubic-bezier(0.16,1,0.3,1), transform 200ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms cubic-bezier(0.16,1,0.3,1); } .ds-stage-btn:active { transform: translateY(1px); } .ds-stage-btn:focus-visible { outline: 2px solid #001926; outline-offset: 3px; } .ds-stage-btn--white { background: #ffffff; color: #001926; box-shadow: 0 10px 24px -12px rgb(0 25 38 / 0.45); } .ds-stage-btn--white:hover { background: #eef9ff; }"
+    },
+    {
+      "name": "Stage Ink Button",
+      "kind": "button",
+      "refersTo": "stage-button-ink",
+      "system": "stage",
+      "description": "Nav CTA and primary action on light grounds.",
+      "html": "<div class=\"ds-stage-ground\"><a class=\"ds-stage-btn ds-stage-btn--ink\" href=\"#\">Run it yourself</a></div>",
+      "css": ".ds-stage-ground { background: #eef9ff; padding: 24px; } .ds-stage-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 9999px; font-family: Archivo, 'Arial Narrow', ui-sans-serif, system-ui, sans-serif; font-stretch: 87%; font-weight: 700; font-size: 0.9375rem; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; cursor: pointer; transition: background-color 200ms cubic-bezier(0.16,1,0.3,1), color 200ms cubic-bezier(0.16,1,0.3,1), transform 200ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms cubic-bezier(0.16,1,0.3,1); } .ds-stage-btn:active { transform: translateY(1px); } .ds-stage-btn:focus-visible { outline: 2px solid #001926; outline-offset: 3px; } .ds-stage-btn--ink { background: #001926; color: #ffffff; } .ds-stage-btn--ink:hover { background: #034562; }"
+    },
+    {
+      "name": "Stage Line Button",
+      "kind": "button",
+      "refersTo": "stage-button-line",
+      "system": "stage",
+      "description": "Secondary links: View the source, Model card.",
+      "html": "<div class=\"ds-stage-ground\"><a class=\"ds-stage-btn ds-stage-btn--line\" href=\"#\">View the source</a></div>",
+      "css": ".ds-stage-ground { background: #0398cd; padding: 24px; } .ds-stage-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 9999px; font-family: Archivo, 'Arial Narrow', ui-sans-serif, system-ui, sans-serif; font-stretch: 87%; font-weight: 700; font-size: 0.9375rem; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; cursor: pointer; transition: background-color 200ms cubic-bezier(0.16,1,0.3,1), color 200ms cubic-bezier(0.16,1,0.3,1), transform 200ms cubic-bezier(0.16,1,0.3,1), box-shadow 200ms cubic-bezier(0.16,1,0.3,1); } .ds-stage-btn:active { transform: translateY(1px); } .ds-stage-btn:focus-visible { outline: 2px solid #001926; outline-offset: 3px; } .ds-stage-btn--line { background: transparent; color: #001926; box-shadow: inset 0 0 0 2px #001926; } .ds-stage-btn--line:hover { background: rgb(0 25 38 / 0.1); }"
+    },
+    {
+      "name": "Stage Hero Heading over Giant Word",
+      "kind": "custom",
+      "refersTo": "stage-display",
+      "system": "stage",
+      "description": "White display heading above, with the Haze giant word below it, never behind it.",
+      "html": "<section class=\"ds-stage-hero\"><h1 class=\"ds-stage-display\">Hear what the judge hears.</h1><div class=\"ds-stage-giant\" aria-hidden=\"true\">SPEAK</div></section>",
+      "css": ".ds-stage-hero { position: relative; overflow: hidden; background: #0398cd; padding: 32px 24px 0; font-family: Archivo, 'Arial Narrow', ui-sans-serif, system-ui, sans-serif; } .ds-stage-display { margin: 0; max-width: 9ch; color: #ffffff; font-stretch: 62%; font-weight: 860; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.005em; font-size: 3.5rem; } .ds-stage-giant { margin-top: 16px; color: #48b3e4; font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: 0.78; letter-spacing: -0.015em; font-size: 9rem; white-space: nowrap; user-select: none; } .ds-stage-hero:hover .ds-stage-giant { color: #48b3e4; } .ds-stage-hero:focus-visible { outline: 2px solid #001926; outline-offset: 3px; } .ds-stage-hero:active { background: #0398cd; }"
+    },
+    {
+      "name": "Stage Pace Meter",
+      "kind": "custom",
+      "refersTo": "stage-pace-meter",
+      "system": "stage",
+      "description": "Live pace readout: 60-220 wpm, white ideal band, Stage Ink marker.",
+      "html": "<div class=\"ds-stage-pace\"><div class=\"ds-stage-pace__row\"><span class=\"ds-stage-pace__label\">Pace</span><span><span class=\"ds-stage-pace__fig\">148</span> <b>wpm</b></span></div><div class=\"ds-stage-pace__track\" role=\"meter\" aria-label=\"Speaking pace, words per minute\" aria-valuemin=\"60\" aria-valuemax=\"220\" aria-valuenow=\"148\"><div class=\"ds-stage-pace__band\"></div><div class=\"ds-stage-pace__dot\"></div></div></div>",
+      "css": ".ds-stage-pace { background: #0398cd; color: #001926; padding: 24px; width: 320px; font-family: Archivo, 'Arial Narrow', ui-sans-serif, system-ui, sans-serif; } .ds-stage-pace__row { display: flex; justify-content: space-between; align-items: baseline; } .ds-stage-pace__label { font-stretch: 87%; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8125rem; } .ds-stage-pace__fig { font-stretch: 62%; font-weight: 880; font-size: 2rem; line-height: 0.85; font-variant-numeric: tabular-nums lining-nums; } .ds-stage-pace__track { position: relative; margin-top: 8px; height: 10px; border-radius: 9999px; background: rgb(0 25 38 / 0.15); } .ds-stage-pace__band { position: absolute; top: 0; bottom: 0; left: 43.75%; width: 21.875%; border-radius: 9999px; background: rgb(255 255 255 / 0.75); } .ds-stage-pace__dot { position: absolute; top: 50%; left: 55%; width: 16px; height: 16px; border-radius: 9999px; background: #001926; box-shadow: 0 0 0 3px #ffffff; transform: translate(-50%, -50%); transition: left 700ms cubic-bezier(0.16,1,0.3,1); } .ds-stage-pace:hover .ds-stage-pace__dot { left: 55%; } .ds-stage-pace:focus-visible { outline: 2px solid #001926; outline-offset: 3px; } .ds-stage-pace:active { color: #001926; }"
+    },
+    {
+      "name": "Stage Forge Tool Card",
+      "kind": "card",
+      "refersTo": "stage-tool-card",
+      "system": "stage",
+      "description": "Forge's tool call on Night, with the unsupported-claim mark and no-evidence pill.",
+      "html": "<div class=\"ds-stage-night\"><p class=\"ds-stage-claim\">First, <mark>phones destroy focus in class</mark> <span class=\"ds-stage-pill\">no evidence</span></p><div class=\"ds-stage-tool\"><p>Forge calls <code>analyze_user_argument</code></p></div></div>",
+      "css": ".ds-stage-night { background: #000e18; color: #ace2ff; padding: 24px; font-family: Archivo, 'Arial Narrow', ui-sans-serif, system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; } .ds-stage-claim mark { background: rgb(3 69 98 / 0.7); color: #ffffff; border-radius: 2px; padding: 0 2px; text-decoration: underline wavy 1px #7acdf7; text-underline-offset: 5px; } .ds-stage-pill { display: inline-block; border: 1px solid #7acdf7; border-radius: 9999px; padding: 2px 8px; font-stretch: 87%; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.6875rem; color: #ace2ff; vertical-align: 2px; } .ds-stage-tool { margin-top: 24px; background: #001926; border: 1px solid #034562; border-radius: 16px; padding: 24px; font-size: 0.9375rem; } .ds-stage-tool p { margin: 0; } .ds-stage-tool code { background: #012d41; color: #ffffff; border-radius: 4px; padding: 2px 6px; font-size: 0.875rem; } .ds-stage-tool:hover { border-color: #034562; } .ds-stage-tool:focus-visible { outline: 2px solid #ace2ff; outline-offset: 3px; } .ds-stage-tool:active { border-color: #034562; }"
+    },
+    {
+      "name": "Stage App Window",
+      "kind": "card",
+      "refersTo": "stage-window",
+      "system": "stage",
+      "description": "The framed real app screen in practice, with the window shadow.",
+      "html": "<div class=\"ds-stage-pale\"><figure class=\"ds-stage-window\"><div class=\"ds-stage-window__bar\"><b>SpeechForge</b> · Results</div><div class=\"ds-stage-window__view\">Overall 62</div></figure></div>",
+      "css": ".ds-stage-pale { background: #d9f1ff; padding: 32px; } .ds-stage-window { margin: 0; border-radius: 14px; background: #ffffff; overflow: hidden; box-shadow: 0 1px 0 0 rgb(0 25 38 / 0.06), 0 30px 60px -30px rgb(0 25 38 / 0.45), 0 0 0 1px rgb(0 25 38 / 0.08); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-stage-window__bar { padding: 10px 16px; border-bottom: 1px solid #dfe3ea; font-size: 13px; color: #5b6474; } .ds-stage-window__bar b { color: #141a24; } .ds-stage-window__view { background: #f6f7f9; padding: 24px; color: #141a24; font-weight: 600; } .ds-stage-window:hover { box-shadow: 0 1px 0 0 rgb(0 25 38 / 0.06), 0 30px 60px -30px rgb(0 25 38 / 0.45), 0 0 0 1px rgb(0 25 38 / 0.08); } .ds-stage-window:focus-visible { outline: 2px solid #001926; outline-offset: 3px; } .ds-stage-window:active { transform: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Backstage & Stage",
+    "overview": "SpeechForge has two rooms. **Backstage is the app**: Practice, results, the debate room and History. A student rehearses there with a microphone open and a clock running. Backstage is calm, quiet and exact: a cool gray canvas, white cards, one Podium Blue for the single thing to do next, and measured numbers set large. Nothing moves unless it is reporting something, such as the input level, the pace marker or a meter filling.\n\n**The stage is the public landing page.** It has its own visual world, documented in \"The Stage: Landing Page\" at the end of DESIGN.md: bold, energetic and premium, the launch moment that has to impress a recruiter in seconds. It does not pull backstage's color and type forward; each room keeps its own.\n\nThe backstage palette and typeface, Podium Blue and the system font, are **the app's own identity**, separate from the stage's. The structural rules are meant to survive any restyle:\n- flat, tonal depth;\n- the radius scale;\n- the split between status colors and chart colors;\n- figures in ink;\n- the accessibility invariants.\n\nThe confirmed anti-reference is \"not a study tool or generic SaaS.\" Honestly, the current backstage look sits close to a clean generic dashboard, and that is the main reason its colors and type are marked provisional.\n\nAll Named Rules and Do's and Don'ts describe backstage (the app screens). The stage (landing page) defines its own rules for shadow, gradient, motion, color and type in \"The Stage: Landing Page\" at the end of this file.",
+    "keyCharacteristics": [
+      "Calm backstage, loud stage: rehearsal screens recede so the speaker and their numbers lead.",
+      "One accent, used only for the next action and the current location.",
+      "Depth from tonal steps and hairlines, never from shadows.",
+      "Big, semibold, tight numerals for every measured result.",
+      "Charts built to the validated dataviz palette, always with visible figures.",
+      "A separately tuned dark mode, not an inversion."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Podium Blue is the only brand hue backstage. It marks the next action and the current location. Its few other uses, the \"Try this\" tip icon and claim chips, always carry a text label. Never introduce a second accent hue.",
+        "section": "colors",
+        "system": "backstage"
+      },
+      {
+        "name": "The Ink, Not Hue Rule",
+        "body": "Numbers, labels and legends are set in Night Ink or Slate, never in a chart color. A colored mark beside the figure carries the identity.",
+        "section": "colors",
+        "system": "backstage"
+      },
+      {
+        "name": "The Chosen Dark Rule",
+        "body": "Dark mode is its own tuned palette, checked against its own surfaces. On the lighter dark-mode blue, primary button text flips to #0d1118.",
+        "section": "colors",
+        "system": "backstage"
+      },
+      {
+        "name": "The Numbers Speak Rule",
+        "body": "The largest type on any backstage screen is a measured number: the score, the timer or a verdict. It is set semibold and tight, with tabular numerals wherever it updates live.",
+        "section": "typography",
+        "system": "backstage"
+      },
+      {
+        "name": "The Backstage No-Shadow Rule",
+        "body": "Cards, buttons and inputs never cast shadows. If something needs to stand out, give it a tonal step or Podium Blue, not elevation.",
+        "section": "elevation",
+        "system": "backstage"
+      },
+      {
+        "name": "The Rounder-Is-Bigger Rule",
+        "body": "Never give a small inline element a larger radius than the card that holds it. The scale is 12, 8, 6 and 4px, then full round for anything that measures.",
+        "section": "shapes",
+        "system": "backstage"
+      },
+      {
+        "name": "The One Hue Rule",
+        "body": "Every stage color is a step of the stage ramp, or white. Backstage colors appear only inside the app window, because that window is the app. No second hue, no glass, no colored icon tiles.",
+        "section": "colors",
+        "system": "stage"
+      },
+      {
+        "name": "The White Is Big Rule",
+        "body": "White on Cerulean is about 3.3:1, so white type on stage-500 is display size only. Small text is Stage Ink (stage-950) on light and mid grounds, and Ice or Sky (stage-200, stage-300) on Night. Abyss (stage-900) on Cerulean measures 4.39:1 and is never used for text.",
+        "section": "colors",
+        "system": "stage"
+      },
+      {
+        "name": "The Giant Behind Rule",
+        "body": "Giant words (Haze on Cerulean, Abyss on Night) are decoration: aria-hidden, unselectable and behind the content. They never sit behind white display type. The hero places its word below the headline on wide screens, and the close anchors \"Again\" to the bottom so the heading clears it.",
+        "section": "colors",
+        "system": "stage"
+      },
+      {
+        "name": "The Narrow Shouts Rule",
+        "body": "Width tracks volume: 62% for display, giant and figures, 75% for titles, 87% for UI labels, 100% for anything read at length. Never set running text condensed, and never set a display heading at full width.",
+        "section": "typography",
+        "system": "stage"
+      },
+      {
+        "name": "The Cast Shadow Rule",
+        "body": "Only an object that sits on the stage casts a shadow: the wave, the app window, a white button or a white card. Shadows are soft, tinted with Stage Ink (rgb 0 25 38) and never black or hard-offset. Ink buttons and the Forge tool card stay flat.",
+        "section": "elevation",
+        "system": "stage"
+      },
+      {
+        "name": "The Fade Has a Job Rule",
+        "body": "Stage gradients are functional, never decorative:\n- the 1.5rem Pale Cerulean fade under the docked phone window, so beat text slides under it;\n- the edge fades on the wave's ridges, so the sheet dissolves rather than ending in a cut;\n- the wave's radial cast shadow;\n- the 135° Pale Cerulean hatching that marks the unmeasured share of the latency budget.",
+        "section": "elevation",
+        "system": "stage"
+      },
+      {
+        "name": "The Motion Reports Rule",
+        "body": "Every stage animation either reveals content once or reports something live (the voice, the pace, the active beat). Nothing loops for decoration except the record pulse, which means the mic is on. With reduced motion, the global override cuts durations to 0.01ms, drift is not applied, and the wave holds still until the visitor speaks, without ripples.",
+        "section": "motion",
+        "system": "stage"
+      }
+    ],
+    "dos": [
+      "**Do** keep Podium Blue (#2552d0) as the only accent hue: primary actions, the active location, the focus ring, the logo, and labelled marks such as the \"Try this\" tip icon.",
+      "**Do** build depth with Backstage Gray (#f6f7f9), Card White (#ffffff) and Recessed Gray (#eef0f4), plus 1px Hairline (#dfe3ea) borders.",
+      "**Do** keep every figure in Night Ink (#141a24) or Slate (#5b6474), visible next to its mark, so color never carries a value alone.",
+      "**Do** assign chart series in fixed order (#257de0, #f47230, #00b894, #f2a600), and draw meters as Chart Blue on Meter Track (#cce3fd).",
+      "**Do** pair status colors with an icon and a text label.",
+      "**Do** give every interactive element the 2px Podium Blue focus outline with a 2px offset.",
+      "**Do** set live numbers (timer, scores, table figures) in tabular numerals.",
+      "**Do** keep motion on rehearsal screens functional and subtle: meter fills (500ms), the level meter (75ms), a record pulse or a live waveform. The global reduced-motion override must keep working."
+    ],
+    "donts": [
+      "**Don't** put shadows on cards, buttons or inputs. The trend-chart tooltip is the only shadowed element.",
+      "**Don't** use chart colors for text, or status colors as chart series.",
+      "**Don't** derive dark mode by inverting light values. Use the tuned dark palette, including #0d1118 text on primary buttons.",
+      "**Don't** add decorative motion, gradients or extra hues to Practice, results or the debate room. Nothing may compete with the speaker or the microphone.",
+      "**Don't** restyle the app's Podium Blue and system font to match the landing page. They are the app's own identity; the stage's world is documented separately below."
+    ],
+    "stage": {
+      "northStar": "A Stage You Can Test",
+      "overview": "The stage is one cerulean hue at full strength, used as the floor of the page. Giant pale uppercase words sit behind the content like set lettering. White condensed display type stands in front of them. The hero object is a white ruled 3D wave sheet with a soft cast shadow, and it reacts to the visitor's own voice. The page rejects the SaaS hero of headline, screenshot and three feature cards. Its first offer is a mic button and a words-per-minute reading.\n\nThe page moves through five grounds from the same ramp, in this order: hero on Cerulean (stage-500), practice on Pale Cerulean (stage-100), Forge on Night (stage-975), engineering on Rinse (stage-50), and the close on Cerulean (stage-500) again. Loud and quiet grounds alternate, and the page ends where it began.",
+      "keyCharacteristics": [
+        "Calm backstage, loud stage: rehearsal screens recede so the speaker and their numbers lead.",
+        "One accent, used only for the next action and the current location.",
+        "Depth from tonal steps and hairlines, never from shadows.",
+        "Big, semibold, tight numerals for every measured result.",
+        "Charts built to the validated dataviz palette, always with visible figures.",
+        "A separately tuned dark mode, not an inversion.",
+        "**Podium Blue** (#2552d0): the primary action (Start speaking, Score, Sign in), the active navigation tab and segmented option, the focus ring, the logo tile and the \"Try this\" coaching-tip icon. Dark mode: #7c9cf5.",
+        "**Podium Blue Deep** (#1b3fa6): hover state of primary buttons, and the text of active navigation and claim chips. Dark mode: #a5bcff.",
+        "**Podium Tint** (#e6ecfb): background of the active nav item and segmented option, and info alerts. Dark mode: #1f2b4a.",
+        "**Backstage Gray** (#f6f7f9): the page canvas. Dark mode: #0d1118.",
+        "**Card White** (#ffffff): cards, inputs, the header and secondary buttons. Dark mode: #151b25.",
+        "**Recessed Gray** (#eef0f4): hover fills, the pace-meter track and filled role chips. Dark mode: #1c2431.",
+        "**Hairline** (#dfe3ea): every border and divider. Dark mode: #354157.",
+        "**Night Ink** (#141a24): primary text and all figures. Dark mode: #e8ecf2.",
+        "**Slate** (#5b6474): secondary text, labels, inactive nav and chart ticks. Dark mode: #a3adbd.",
+        "**Mist** (#8a93a3): placeholders and the idle level meter. Dark mode: #747f91.",
+        "**Good** (#157f4a, soft #e3f4ea), **Warn** (#a35a00, soft #fdf0dc) and **Bad** (#b42335, soft #fbe6e9): alerts, the coaching-tip icons (\"Work on this\" in Warn, \"Nice work\" in Good) and the recording time-limit warning. In dark mode they become #5fcf92, #f0b35c and #f2808f, on soft fills #15301f, #33260f and #3a1820.",
+        "**Chart slots 1–4**: Chart Blue (#257de0), Chart Orange (#f47230), Chart Teal (#00b894), Chart Gold (#f2a600). They are the validated dataviz reference palette, always assigned in this order. Dark mode: #338ced, #e76624, #00a888, #d28e05.",
+        "**Meter Track** (#cce3fd): the track of every meter and the ideal-pace band, a lighter step of Chart Blue. Dark mode: #0e3d7e.",
+        "**Grid** (#e7e7e7) and **Axis** (#c2c2c2): chart gridlines and the zero line or crosshair. Dark mode: #263042 and #474747.",
+        "**Filler Highlight** (#fde3c8): background of filler words in the transcript. Dark mode: #5a3412.",
+        "**Display** (600, 3.75rem, line-height 1, tracking -0.025em): the overall score on the results card. The recording timer uses the same treatment at 3rem with tabular numerals.",
+        "**Headline** (600, 1.875rem, line-height 2.25rem, tracking -0.025em): the Home greeting and stat values in History. Debate verdict scores use 2.25rem.",
+        "**Title** (600, 1.5rem, line-height 2rem, tracking -0.025em): page titles in the page header.",
+        "**Heading** (600, 1rem, line-height 1.5rem): card headings such as Coaching tips, Pacing, Filler words and Structure.",
+        "**Body** (400, 0.875rem, line-height 1.25rem): the default for almost all copy, definitions, lists and alerts.",
+        "**Body Reading** (400, 1rem, line-height 2rem): the annotated transcript. The tall leading leaves room for role chips and filler highlights inline.",
+        "**Control** (500, 0.875rem, line-height 1.25rem): buttons, nav items, segmented options and form labels. Control Large (500, 1rem) is used on the record button.",
+        "**Label** (600, 0.75rem, line-height 1rem, tracking 0.025em, uppercase): eyebrows above scores and sections.",
+        "**Caption** (400, 0.6875rem): chart ticks and meter scale labels. Role chips use it at 600, uppercase, tracking 0.025em.",
+        "**Container:** a single centered column, max 72rem (1152px), with 16px side gutters and 32px top and bottom padding under a sticky 56px header.",
+        "**Cards:** content sits in cards on the canvas. Cards are separated by 24px, and have 24px of padding inside.",
+        "**Grids:**",
+        "**Breakpoints:** Tailwind defaults: 640px, 768px and 1024px.",
+        "**Spacing:** a 4px base, used mostly at 8, 12, 16 and 24px. Density is compact in text (14px body) and generous in containers (24px card padding).",
+        "**Floating tooltip** (`0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)`): used only on the trend-chart tooltip, which floats over the plot.",
+        "cards: 12px;",
+        "buttons, inputs, alerts, the segmented-control frame and the tooltip: 8px;",
+        "nav items, segmented options and filled role chips: 6px;",
+        "inline transcript marks (role chips, filler highlights): 4px;",
+        "meters, the level bar, the pace marker and the spinner: fully round.",
+        "**Primary:** Podium Blue fill, white text (#0d1118 in dark mode), Control type, 8px radius, 8px × 16px padding. Hover darkens to Podium Blue Deep. Disabled drops to 50% opacity with a not-allowed cursor.",
+        "**Record (signature):** a primary button at Control Large with 12px × 24px padding. It leads with a 12px glyph: a round dot for \"Start speaking\", a square for \"Stop and get feedback\".",
+        "**Secondary:** Card White fill, 1px Hairline border, Night Ink text. Hover fills with Recessed Gray.",
+        "**Ghost:** no fill, Slate text. Hover fills with Recessed Gray and the text turns Night Ink. Used for Discard and Sign out.",
+        "**Focus (all interactive elements):** a 2px Podium Blue outline with a 2px offset.",
+        "**Top bar:** sticky, 56px tall, translucent Card White with blur. It holds the logo and wordmark, then nav items, with the display name and Sign out on the right.",
+        "**Nav items:** Control type, 6px × 12px padding, 6px radius. Inactive items are Slate and get a Recessed Gray fill on hover. The active item is Podium Blue Deep on Podium Tint.",
+        "**Segmented control (Practice input):** an 8px-radius bordered frame with 4px padding, holding options styled like nav items.",
+        "**Role chips** label each sentence in the transcript inline. They use Caption at 600, uppercase, with a 1px tone border, 4px radius and 0 × 6px padding. The tones are:",
+        "**Role summary chips:** Recessed Gray fill, 6px radius, Night Ink text at 0.75rem.",
+        "**Score hero:** a Label eyebrow (\"Overall\"), a Display numeral, then \"out of 100 · band\" in Body with the band in Night Ink, and a two-column list of terms (length, words) below. A meter list for pacing, fillers and structure sits in the column beside it.",
+        "**Meters:** a label and figure row (Body or Control, figure in Night Ink, tabular), over an 8px fully round Meter Track with a Chart Blue fill that animates its width over 500ms.",
+        "**Annotated transcript:** Body Reading text with inline role chips and filler words marked in Filler Highlight, 4px radius, with a dotted underline offset 4px. Toggles above it show or hide each layer.",
+        "**Trend chart:**",
+        "**Do** keep Podium Blue (#2552d0) as the only accent hue: primary actions, the active location, the focus ring, the logo, and labelled marks such as the \"Try this\" tip icon.",
+        "**Do** build depth with Backstage Gray (#f6f7f9), Card White (#ffffff) and Recessed Gray (#eef0f4), plus 1px Hairline (#dfe3ea) borders.",
+        "**Do** keep every figure in Night Ink (#141a24) or Slate (#5b6474), visible next to its mark, so color never carries a value alone.",
+        "**Do** assign chart series in fixed order (#257de0, #f47230, #00b894, #f2a600), and draw meters as Chart Blue on Meter Track (#cce3fd).",
+        "**Do** pair status colors with an icon and a text label.",
+        "**Do** give every interactive element the 2px Podium Blue focus outline with a 2px offset.",
+        "**Do** set live numbers (timer, scores, table figures) in tabular numerals.",
+        "**Do** keep motion on rehearsal screens functional and subtle: meter fills (500ms), the level meter (75ms), a record pulse or a live waveform. The global reduced-motion override must keep working.",
+        "**Don't** put shadows on cards, buttons or inputs. The trend-chart tooltip is the only shadowed element.",
+        "**Don't** use chart colors for text, or status colors as chart series.",
+        "**Don't** derive dark mode by inverting light values. Use the tuned dark palette, including #0d1118 text on primary buttons.",
+        "**Don't** add decorative motion, gradients or extra hues to Practice, results or the debate room. Nothing may compete with the speaker or the microphone.",
+        "**Don't** restyle the app's Podium Blue and system font to match the landing page. They are the app's own identity; the stage's world is documented separately below.",
+        "One hue, h232, from #eef9ff to #000e18, plus white. No second hue anywhere outside the app window.",
+        "Width is the hierarchy axis: Archivo at 62% shouts, at 100% it talks.",
+        "Giant background words are set lettering, never text to read.",
+        "Objects that sit on the stage cast soft shadows tinted with Stage Ink. Nothing casts a black or hard-offset shadow.",
+        "Pill buttons in three finishes: white, ink and outline.",
+        "Motion reveals or reports, always on one expo ease-out curve."
+      ],
+      "dos": [
+        "**Do** take every stage color from the stage ramp (#eef9ff to #000e18) or white.",
+        "**Do** keep the ground order: stage-500, stage-100, stage-975, stage-50, stage-500.",
+        "**Do** set small text in stage-950 (#001926) on light and mid grounds, and in stage-200 (#ace2ff) or stage-300 (#7acdf7) on stage-975.",
+        "**Do** keep white type on stage-500 at display size (3rem and up).",
+        "**Do** set display type in Archivo at 62% width, weight 860–900, uppercase.",
+        "**Do** tint every shadow with Stage Ink (rgb 0 25 38) and keep it soft.",
+        "**Do** run every transition on `cubic-bezier(0.16, 1, 0.3, 1)`, and keep the reduced-motion override and the drift guard working.",
+        "**Do** set the section's `--ring` so the focus outline reads on its ground."
+      ],
+      "donts": [
+        "**Don't** introduce a second hue, glass, gradient fills or icon tiles on the stage.",
+        "**Don't** use stage-900 (#012d41) for text on stage-500. It measures 4.39:1.",
+        "**Don't** put white display type over a giant background word, or give giant words meaning a reader needs.",
+        "**Don't** use black or hard-offset shadows, or shadow the ink button or the Forge card.",
+        "**Don't** set running text condensed, or headings at full width.",
+        "**Don't** use gradients except as a working fade, the wave's shadow or the unmeasured hatch.",
+        "**Don't** bring backstage's Podium Blue or Inter onto the stage outside the app window."
+      ]
+    }
+  }
+}
