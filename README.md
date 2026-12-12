@@ -24,7 +24,7 @@ cp .env.example .env     # optional: add WISPR_API_KEY / OPENAI_API_KEY and set 
 docker compose up --build
 ```
 
-Open http://localhost:8080, create an account and try **Practice → Paste a transcript**, or record with a real transcriber configured. Browsers only allow the microphone on `https://` or `localhost`.
+Open http://localhost:8080 for the landing page; **Sign in** (or http://localhost:8080/app) opens the app. Create an account and try **Practice → Paste a transcript**, or record with a real transcriber configured. Browsers only allow the microphone on `https://` or `localhost`.
 
 ### Without Docker
 
@@ -32,7 +32,7 @@ Open http://localhost:8080, create an account and try **Practice → Paste a tra
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 make install                                             # torch (CPU), ml + backend editable, frontend deps
 cd backend && DATABASE_URL=sqlite+aiosqlite:///./dev.db AUTO_CREATE_TABLES=true uvicorn app.main:app --reload
-cd frontend && npm run dev                               # http://localhost:5173 (proxies /api and /ws to :8000)
+cd frontend && npm run dev                               # http://localhost:5173/app/ (proxies /api and /ws to :8000)
 ```
 
 ### Configuration

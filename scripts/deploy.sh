@@ -74,12 +74,12 @@ SERVICE="$(tf output -raw ecs_service)"
 
 step "Building and uploading the frontend"
 npm --prefix "$ROOT/frontend" ci --no-audit --no-fund
-npm --prefix "$ROOT/frontend" run build
-DIST_DIR="$ROOT/frontend/dist"
+npm --prefix "$ROOT/frontend" run build:site   # landing page at /, app at /app/
+DIST_DIR="$ROOT/frontend/dist-site"
 # Hashed bundles never change; everything else is revalidated.
-aws s3 sync "$DIST_DIR/assets" "s3://$BUCKET/assets" --region "$REGION" --delete \
-  --cache-control "public,max-age=31536000,immutable"
-aws s3 sync "$DIST_DIR" "s3://$BUCKET" --region "$REGION" --delete --exclude "assets/*" \
+aws s3 sync "$DIST_DIR" "s3://$BUCKET" --region "$REGION" --delete --exclude "*" \
+  --include "assets/*" --include "app/assets/*" --cache-control "public,max-age=31536000,immutable"
+aws s3 sync "$DIST_DIR" "s3://$BUCKET" --region "$REGION" --delete --exclude "assets/*" --exclude "app/assets/*" \
   --cache-control "no-cache"
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" >/dev/null
 

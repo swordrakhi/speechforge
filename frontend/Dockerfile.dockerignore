@@ -1,0 +1,13 @@
+**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/landing/**
+!frontend/public/**
+!frontend/src/**
+!frontend/scripts/**
+!frontend/nginx/**
+!frontend/tsconfig*.json
+!frontend/vite*.ts
+!ml/artifacts/metrics.json
+frontend/node_modules

@@ -64,7 +64,7 @@ export class MicStreamer {
       source = ctx.createMediaStreamSource(this.stream);
     }
     this.ctx = ctx;
-    await ctx.audioWorklet.addModule("/pcm-worklet.js");
+    await ctx.audioWorklet.addModule(`${import.meta.env.BASE_URL}pcm-worklet.js`);
     const node = new AudioWorkletNode(ctx, "pcm-capture", { numberOfInputs: 1, numberOfOutputs: 1, channelCount: 1 });
     this.node = node;
 

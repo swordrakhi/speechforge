@@ -11,6 +11,8 @@ server {
   root /usr/share/nginx/html;
   client_max_body_size 26m;
   server_tokens off;
+  # Relative Location headers: correct behind CloudFront or a remapped port.
+  absolute_redirect off;
 
   # Resolve the backend lazily so nginx starts even where it isn't reachable
   # (on AWS the load balancer routes /api and /ws straight to the backend).
@@ -38,11 +40,29 @@ server {
 
   # Note: an add_header inside a location replaces the server-level ones, so each
   # static location sets the full header list.
-  location /assets/ {
+  # Landing page at /, app under /app/. Both builds put hashed bundles in assets/.
+  location ~ ^/(app/)?assets/ {
     expires 1y;
     add_header Cache-Control "public, immutable";
     add_header X-Content-Type-Options nosniff always;
     try_files $uri =404;
+  }
+
+  # Old app URLs from before the app moved under /app.
+  location ~ ^/(login|register|practice|debate|history|sessions)(/|$) {
+    return 302 /app$request_uri;
+  }
+
+  location = /app {
+    return 301 /app/;
+  }
+
+  location /app/ {
+    add_header Cache-Control "no-cache";
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    add_header Permissions-Policy "microphone=(self)" always;
+    try_files $uri /app/index.html;
   }
 
   location / {

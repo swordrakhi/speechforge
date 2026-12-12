@@ -12,10 +12,10 @@ export const AUTHOR = "Sarim Mominkhawaja";
 
 /**
  * Where the app lives. Set VITE_APP_URL to the deployed app; in dev it defaults to the
- * Docker app on localhost:8080. With no app (a production build without the variable),
+ * Docker app at localhost:8080/app. The site build (npm run build:site) sets it to /app. With no app (a production build without the variable),
  * the page offers "Run it yourself" (the README's quick start) and no sign-in link.
  */
-const appUrl = ((import.meta.env.VITE_APP_URL as string | undefined)?.trim() || (import.meta.env.DEV ? "http://localhost:8080" : "")).replace(/\/+$/, "");
+const appUrl = ((import.meta.env.VITE_APP_URL as string | undefined)?.trim() || (import.meta.env.DEV ? "http://localhost:8080/app" : "")).replace(/\/+$/, "");
 export const APP = appUrl ? { signIn: `${appUrl}/login`, register: `${appUrl}/register` } : null;
 export const CTA = APP ? { label: "Start practicing", href: APP.register } : { label: "Run it yourself", href: LINKS.runLocally };
 

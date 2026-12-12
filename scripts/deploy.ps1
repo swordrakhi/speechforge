@@ -88,12 +88,12 @@ $Service = (terraform "-chdir=$TfDir" output -raw ecs_service).Trim()
 Write-Step "Building and uploading the frontend"
 $Frontend = Join-Path $Root "frontend"
 Invoke-Checked "npm" @("--prefix", $Frontend, "ci", "--no-audit", "--no-fund")
-Invoke-Checked "npm" @("--prefix", $Frontend, "run", "build")
-$DistDir = Join-Path $Frontend "dist"
-Invoke-Checked "aws" @("s3", "sync", (Join-Path $DistDir "assets"), "s3://$Bucket/assets", "--region", $Region, "--delete",
-  "--cache-control", "public,max-age=31536000,immutable")
+Invoke-Checked "npm" @("--prefix", $Frontend, "run", "build:site")   # landing page at /, app at /app/
+$DistDir = Join-Path $Frontend "dist-site"
+Invoke-Checked "aws" @("s3", "sync", $DistDir, "s3://$Bucket", "--region", $Region, "--delete", "--exclude", "*",
+  "--include", "assets/*", "--include", "app/assets/*", "--cache-control", "public,max-age=31536000,immutable")
 Invoke-Checked "aws" @("s3", "sync", $DistDir, "s3://$Bucket", "--region", $Region, "--delete", "--exclude", "assets/*",
-  "--cache-control", "no-cache")
+  "--exclude", "app/assets/*", "--cache-control", "no-cache")
 Invoke-Checked "aws" @("cloudfront", "create-invalidation", "--distribution-id", $Dist, "--paths", "/*") | Out-Null
 
 Write-Step "Waiting for the backend service to become stable"

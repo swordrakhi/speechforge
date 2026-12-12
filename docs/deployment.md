@@ -4,7 +4,7 @@
 
 ```bash
 cp .env.example .env        # optional: add OPENAI_API_KEY and/or WISPR_API_KEY
-docker compose up --build   # http://localhost:8080
+docker compose up --build   # landing page at http://localhost:8080, app at /app
 ```
 
 This runs Postgres 17, the API (it applies migrations on start) and nginx serving the built frontend. nginx proxies `/api` and `/ws`.

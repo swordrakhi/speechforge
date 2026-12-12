@@ -39,7 +39,10 @@ services:
 
   frontend:
     image: speechforge-frontend:local
-    build: ./frontend
+    build:
+      # Repo root: the landing page reads ml/artifacts/metrics.json.
+      context: .
+      dockerfile: frontend/Dockerfile
     depends_on:
       backend:
         condition: service_healthy
