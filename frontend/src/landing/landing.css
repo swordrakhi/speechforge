@@ -1,0 +1,449 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components";
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("./fonts/archivo-var-latin.woff2") format("woff2");
+}
+
+@theme {
+  /* Stage: one hue (the reference's cerulean, OKLCH h 232), light to dark.
+     White is for big type and the wave; small text is always stage-950 on light and
+     mid grounds and stage-200 on the dark ground, so every pair passes WCAG. */
+  --color-stage-50: #eef9ff;
+  --color-stage-100: #d9f1ff;
+  --color-stage-200: #ace2ff;
+  --color-stage-300: #7acdf7;
+  --color-stage-400: #48b3e4;
+  --color-stage-500: #0398cd;
+  --color-stage-600: #0679a9;
+  --color-stage-700: #016086;
+  --color-stage-800: #034562;
+  --color-stage-900: #012d41;
+  --color-stage-950: #001926;
+  --color-stage-975: #000e18;
+
+  --font-stage: "Archivo", "Arial Narrow", ui-sans-serif, system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Backstage (light), mirrored from src/index.css so the real app components in the
+     sample session render exactly as they do in the app. */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-canvas: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-sunken: #eef0f4;
+  --color-line: #dfe3ea;
+  --color-ink: #141a24;
+  --color-muted: #5b6474;
+  --color-faint: #8a93a3;
+  --color-accent: #2552d0;
+  --color-accent-strong: #1b3fa6;
+  --color-accent-soft: #e6ecfb;
+  --color-good: #157f4a;
+  --color-good-soft: #e3f4ea;
+  --color-warn: #a35a00;
+  --color-warn-soft: #fdf0dc;
+  --color-bad: #b42335;
+  --color-bad-soft: #fbe6e9;
+  --color-series-1: #257de0;
+  --color-meter-track: #cce3fd;
+  --color-filler-mark: #fde3c8;
+}
+
+@utility card {
+  @apply rounded-xl border border-line bg-surface;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-wide text-muted uppercase;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-stage-700) var(--color-stage-100);
+    color-scheme: light;
+  }
+  body {
+    margin: 0;
+    background: var(--color-stage-500);
+    color: var(--color-stage-950);
+    font-family: var(--font-stage);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-stage-950);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring, var(--color-stage-950));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ type */
+@utility display {
+  font-family: var(--font-stage);
+  font-stretch: 62%;
+  font-weight: 860;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+@utility title {
+  font-family: var(--font-stage);
+  font-stretch: 75%;
+  font-weight: 760;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+@utility ui {
+  font-family: var(--font-stage);
+  font-stretch: 87%;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+@utility figure {
+  font-family: var(--font-stage);
+  font-stretch: 62%;
+  font-weight: 880;
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
+}
+@utility giant {
+  font-family: var(--font-stage);
+  font-stretch: 62%;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.78;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+@utility measure {
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------- buttons */
+@utility btn-stage {
+  @apply ui inline-flex items-center justify-center gap-2.5 rounded-full text-[0.9375rem] transition-[background-color,color,transform,box-shadow] duration-200;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  text-decoration: none;
+  cursor: pointer;
+  &:active {
+    transform: translateY(1px);
+  }
+  &:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+}
+@utility btn-white {
+  @apply btn-stage bg-white text-stage-950 hover:bg-stage-50;
+  box-shadow: 0 10px 24px -12px rgb(0 25 38 / 0.45);
+}
+@utility btn-ink {
+  @apply btn-stage bg-stage-950 text-white hover:bg-stage-800;
+}
+@utility btn-line {
+  @apply btn-stage text-stage-950 hover:bg-stage-950/10;
+  box-shadow: inset 0 0 0 2px var(--color-stage-950);
+}
+
+/* ------------------------------------------------------------------ hero */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(40rem, 100svh);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+/* Top and font-size are set by useGiantLayout (Hero.tsx). */
+.hero__giant {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  translate: -50% 0;
+  color: var(--color-stage-400);
+  font-size: 37vw;
+}
+.hero__giant > span {
+  grid-area: 1 / 1;
+  display: flex;
+  overflow: hidden;
+  padding-block: 0.04em;
+  transition:
+    opacity 600ms var(--ease-out-expo),
+    transform 800ms var(--ease-out-expo);
+}
+.hero__giant .giant-letter {
+  display: inline-block;
+  transform: translateY(0);
+}
+.fonts-pending .hero__giant .giant-letter {
+  transform: translateY(105%);
+}
+.fonts-ready .hero__giant .giant-letter {
+  animation: rise 1100ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.hero__giant [data-layer="number"] {
+  opacity: 0;
+  transform: translateY(12%);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.hero[data-giant="number"] .hero__giant [data-layer="word"] {
+  opacity: 0;
+  transform: translateY(-12%);
+}
+.hero[data-giant="number"] .hero__giant [data-layer="number"] {
+  opacity: 1;
+  transform: none;
+}
+.hero__giant [data-layer="number"] .digit {
+  display: inline-block;
+  animation: digit 420ms var(--ease-out-expo);
+}
+@keyframes digit {
+  from {
+    transform: translateY(18%);
+    opacity: 0.4;
+  }
+}
+
+/* The wave sits in the middle of the hero, tilted, with a soft shadow beneath it. */
+.wave {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  --energy: 0.35;
+}
+.wave__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  animation: wave-in 1400ms 250ms var(--ease-out-expo) forwards;
+}
+@keyframes wave-in {
+  from {
+    opacity: 0;
+    transform: translateY(5%) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.wave__shadow {
+  position: absolute;
+  left: 18%;
+  right: 22%;
+  bottom: 9%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 25 38 / 0.42), rgb(0 25 38 / 0));
+  filter: blur(14px);
+  transform: translateY(calc(var(--energy) * 10px)) scaleX(calc(0.92 + var(--energy) * 0.12));
+  opacity: calc(0.65 + var(--energy) * 0.35);
+}
+
+/* Record pulse on the Stop button while the mic is live. */
+.rec-pulse {
+  position: relative;
+}
+.rec-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgb(255 255 255 / 0.55);
+  animation: pulse 1.6s var(--ease-out-expo) infinite;
+  pointer-events: none;
+}
+@keyframes pulse {
+  to {
+    box-shadow: 0 0 0 14px rgb(255 255 255 / 0);
+  }
+}
+
+/* --------------------------------------------------------------- practice */
+/* Phones: the docked window has an opaque ground and a short fade below it, so
+   beat text slides under it instead of through it. */
+.window-dock::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 1.5rem;
+  background: linear-gradient(var(--color-stage-100), transparent);
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .window-dock::after {
+    display: none;
+  }
+}
+
+.window {
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow:
+    0 1px 0 0 rgb(0 25 38 / 0.06),
+    0 30px 60px -30px rgb(0 25 38 / 0.45),
+    0 0 0 1px rgb(0 25 38 / 0.08);
+  overflow: hidden;
+}
+.window__view {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-canvas);
+}
+.window__content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1000px;
+  padding: 24px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  transform-origin: 0 0;
+  transition: transform 1000ms var(--ease-out-expo);
+}
+@media (max-width: 767px) {
+  .window__content {
+    padding: 12px;
+  }
+}
+.window__content .fv-region {
+  transition:
+    opacity 600ms var(--ease-out-expo),
+    filter 600ms var(--ease-out-expo);
+}
+.window__content[data-focus] .fv-region:not(.is-focus) {
+  opacity: 0.28;
+  filter: saturate(0.3);
+}
+.window__content[data-step="fillers"] [aria-labelledby="tr-h"] .inline-block {
+  opacity: 0.2;
+}
+.window__content[data-step="fillers"] mark {
+  animation: mark-in 900ms var(--ease-out-expo) both;
+  animation-delay: calc(200ms + var(--i, 0) * 160ms);
+}
+@keyframes mark-in {
+  from {
+    background: transparent;
+    box-shadow: 0 0 0 0 var(--color-filler-mark);
+  }
+  45% {
+    box-shadow: 0 0 0 5px var(--color-filler-mark);
+  }
+}
+.window__content[data-step="structure"] [aria-labelledby="tr-h"] mark {
+  background: transparent;
+  text-decoration: none;
+}
+.beat {
+  transition: opacity 500ms var(--ease-out-expo);
+}
+@media (min-width: 1024px) {
+  .beats[data-active-step] .beat:not([data-active]) {
+    opacity: 0.35;
+  }
+}
+
+/* ------------------------------------------------------------------ forge */
+.forge-word {
+  opacity: 1;
+}
+.stream-word {
+  transition: opacity 280ms var(--ease-out-expo);
+}
+.stream-word[data-hidden] {
+  opacity: 0;
+}
+
+/* Giant section words drift sideways as their section passes. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    @keyframes drift {
+      from {
+        transform: translateX(7%);
+      }
+      to {
+        transform: translateX(-7%);
+      }
+    }
+  }
+}
+
+/* ------------------------------------------------------------ engineering */
+.grow-x {
+  transform-origin: 0 50%;
+  transition: transform 1200ms var(--ease-out-expo);
+}
+[data-seen="false"] .grow-x {
+  transform: scaleX(0);
+}
+.dot {
+  transition:
+    background-color 500ms var(--ease-out-expo),
+    transform 500ms var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 18ms);
+}
+[data-seen="false"] .dot {
+  transform: scale(0.4);
+}

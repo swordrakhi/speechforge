@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit",
+    "dev:landing": "vite --config vite.landing.config.ts",
+    "build:landing": "tsc -b tsconfig.landing.json && vite build --config vite.landing.config.ts",
+    "preview:landing": "vite preview --config vite.landing.config.ts",
+    "typecheck": "tsc -b --noEmit && tsc -b tsconfig.landing.json",
     "lint": "eslint .",
     "test": "vitest run"
   },

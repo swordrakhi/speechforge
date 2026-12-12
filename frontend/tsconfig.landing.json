@@ -1,0 +1,12 @@
+{
+  // The public landing page. Kept out of tsconfig.json's references so the app's
+  // `tsc -b` (also run in the frontend Docker build, whose context is frontend/ only)
+  // never needs ml/artifacts from the repo root.
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.landing.tsbuildinfo",
+    "resolveJsonModule": true
+  },
+  "include": ["src/landing", "landing"],
+  "exclude": []
+}
