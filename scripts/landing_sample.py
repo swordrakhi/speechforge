@@ -24,9 +24,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app.audio.vad import EnergyVAD  # noqa: E402
-from app.debate.agent import DebateContext, OfflineDebateAgent, TurnRecord, analyze_user_argument  # noqa: E402
-from app.scoring.engine import ScoringEngine  # noqa: E402
+from app.audio.vad import EnergyVAD
+from app.debate.agent import (
+    DebateContext,
+    OfflineDebateAgent,
+    TurnRecord,
+    analyze_user_argument,
+)
+from app.scoring.engine import ScoringEngine
 
 MOTION = "We should ban smartphones in schools"
 SIDE = "proposition"
