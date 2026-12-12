@@ -1,0 +1,218 @@
+{
+  "generated_at": "2026-12-11T23:29:27+00:00",
+  "generator": "scripts/landing_sample.py",
+  "motion": "We should ban smartphones in schools",
+  "user_side": "proposition",
+  "audio": {
+    "source": "Windows speech synthesizer",
+    "rate": 2,
+    "duration_s": 32.02
+  },
+  "feedback": {
+    "session_id": null,
+    "overall": 62.0,
+    "pacing": {
+      "score": 95.6,
+      "wpm": 159.1,
+      "articulation_wpm": 237.6,
+      "speech_ratio": 0.67,
+      "long_pauses": 0,
+      "verdict": "good",
+      "estimated": false,
+      "prosody": {
+        "duration_min": 0.5217,
+        "wpm": 159.1054,
+        "articulation_wpm": 237.5954,
+        "speech_ratio": 0.6696,
+        "pauses_per_min": 34.5048,
+        "mean_pause_s": 0.5744,
+        "p90_pause_s": 1.306,
+        "long_pauses_per_min": 0.0,
+        "segment_cv": 0.9394,
+        "words_per_sentence": 13.8333,
+        "pauses_per_sentence": 3.0,
+        "mean_segment_s": 1.1032
+      }
+    },
+    "fillers": {
+      "score": 17.7,
+      "count": 5,
+      "per_minute": 9.58,
+      "by_word": {
+        "um": 1,
+        "uh": 1,
+        "like": 1,
+        "you know": 1,
+        "so, um": 1
+      },
+      "by_kind": {
+        "filled_pause": 2,
+        "discourse": 3
+      },
+      "events": [
+        {
+          "start": 0,
+          "end": 2,
+          "text": "Um",
+          "kind": "filled_pause",
+          "confidence": 1.0
+        },
+        {
+          "start": 237,
+          "end": 239,
+          "text": "uh",
+          "kind": "filled_pause",
+          "confidence": 1.0
+        },
+        {
+          "start": 263,
+          "end": 267,
+          "text": "like",
+          "kind": "discourse",
+          "confidence": 0.986
+        },
+        {
+          "start": 349,
+          "end": 357,
+          "text": "you know",
+          "kind": "discourse",
+          "confidence": 0.93
+        },
+        {
+          "start": 400,
+          "end": 406,
+          "text": "So, um",
+          "kind": "discourse",
+          "confidence": 0.93
+        }
+      ]
+    },
+    "structure": {
+      "score": 70.1,
+      "roles": {
+        "thesis": 1,
+        "claim": 2,
+        "evidence": 1,
+        "rebuttal": 1,
+        "conclusion": 1
+      },
+      "missing": [],
+      "unsupported_claims": [
+        "Second, uh, phones make bullying, like, way worse at school."
+      ],
+      "sentences": [
+        {
+          "start": 0,
+          "end": 71,
+          "text": "Um, today I'm going to argue that we should ban smartphones in schools.",
+          "role": "thesis",
+          "confidence": 0.967,
+          "supported": null
+        },
+        {
+          "start": 72,
+          "end": 109,
+          "text": "First, phones destroy focus in class.",
+          "role": "claim",
+          "confidence": 0.968,
+          "supported": true
+        },
+        {
+          "start": 110,
+          "end": 228,
+          "text": "According to a study from the London School of Economics, test scores rose by six percent after schools banned phones.",
+          "role": "evidence",
+          "confidence": 0.965,
+          "supported": null
+        },
+        {
+          "start": 229,
+          "end": 289,
+          "text": "Second, uh, phones make bullying, like, way worse at school.",
+          "role": "claim",
+          "confidence": 0.348,
+          "supported": false
+        },
+        {
+          "start": 290,
+          "end": 399,
+          "text": "Some people say students need phones for emergencies, but, you know, every school office already has a phone.",
+          "role": "rebuttal",
+          "confidence": 0.825,
+          "supported": null
+        },
+        {
+          "start": 400,
+          "end": 503,
+          "text": "So, um, in conclusion, banning smartphones gives students back their attention and their peace of mind.",
+          "role": "conclusion",
+          "confidence": 0.932,
+          "supported": null
+        }
+      ]
+    },
+    "tips": [
+      {
+        "area": "fillers",
+        "severity": "warn",
+        "message": "You used 5 filler words (9.6 per minute). Your most common was \"um\" (1x). Try replacing fillers with a silent pause."
+      },
+      {
+        "area": "structure",
+        "severity": "warn",
+        "message": "1 claim(s) had no supporting evidence, such as \"Second, uh, phones make bullying, like, way worse at school.\" Follow each claim with an example, statistic or source."
+      },
+      {
+        "area": "structure",
+        "severity": "info",
+        "message": "Signpost your points (\"First...\", \"My second reason...\") so listeners can follow your structure."
+      },
+      {
+        "area": "pacing",
+        "severity": "praise",
+        "message": "Great pace: 159 WPM with natural pauses."
+      }
+    ],
+    "transcript": "Um, today I'm going to argue that we should ban smartphones in schools. First, phones destroy focus in class. According to a study from the London School of Economics, test scores rose by six percent after schools banned phones. Second, uh, phones make bullying, like, way worse at school. Some people say students need phones for emergencies, but, you know, every school office already has a phone. So, um, in conclusion, banning smartphones gives students back their attention and their peace of mind.",
+    "duration_s": 32.02,
+    "n_words": 83,
+    "transcriber": "mock",
+    "model_version": "speechforge-net@2026-12-11T20:48:56+00:00",
+    "latency_ms": {
+      "scoring": 11.88,
+      "model": 11.64
+    }
+  },
+  "forge": {
+    "agent": "offline-sparring-partner",
+    "round": "opening",
+    "analysis": {
+      "available": true,
+      "thesis": "Um, today I'm going to argue that we should ban smartphones in schools.",
+      "claims": [
+        {
+          "text": "First, phones destroy focus in class.",
+          "supported_by_evidence": true
+        },
+        {
+          "text": "Second, uh, phones make bullying, like, way worse at school.",
+          "supported_by_evidence": false
+        }
+      ],
+      "evidence": [
+        "According to a study from the London School of Economics, test scores rose by six percent after schools banned phones."
+      ],
+      "rebuttals": [
+        "Some people say students need phones for emergencies, but, you know, every school office already has a phone."
+      ],
+      "missing_components": [],
+      "structure_score": 70.1,
+      "delivery": {
+        "wpm": 159.1,
+        "filler_words": 5,
+        "pacing_score": 95.6
+      }
+    },
+    "rebuttal": "You told us that phones make bullying, like, way worse at school. But you never backed that up with evidence, and an assertion is not an argument. My side's position is simple: we should not ban smartphones in schools. Every policy has trade-offs, and the people who bear those costs deserve to be heard before we change the rules for everyone. So here is my question: what evidence would change your mind?"
+  }
+}
