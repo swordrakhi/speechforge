@@ -2,6 +2,8 @@
 
 An AI public-speaking coach. Give a speech into your microphone and get scored feedback on pacing, filler words and argument structure within two seconds of stopping, or practise against an AI debate opponent.
 
+![SpeechForge landing page](docs/screenshots/landing.png)
+
 ## Highlights
 
 - **Live practice:** audio streams over a WebSocket while you talk, with a level meter, live pace and a partial transcript.
@@ -24,6 +26,8 @@ docker compose up --build
 ```
 
 Open http://localhost:8080 for the landing page, or http://localhost:8080/app for the app. Create an account and try **Practice → Paste a transcript**, or record with a real transcriber configured. Browsers only allow the microphone on `https://` or `localhost`.
+
+![Feedback for a pasted practice speech: overall score, pacing, filler words, structure, coaching tips and the annotated transcript](docs/screenshots/feedback.png)
 
 ## Installation
 
